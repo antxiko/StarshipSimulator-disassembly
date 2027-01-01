@@ -1661,7 +1661,7 @@ coloca_uno:
 	ld (hl),a			;9981   ; la velocidad de cada nave
 	call azar		;9982   ; Dos numeros, en B y C
 	ld a,b			;9985
-	and 007h		;9986   ; ¿justo en una casilla?
+	and 007h		;9986   ; de 0 a 7
 	add a,007h		;9988
 	ld b,a			;998a
 	ld a,(0c62fh)		;998b   ; tres veces la dificultad
@@ -6371,7 +6371,7 @@ averia:		; Tanto tiempo como salga, de 1 a 8
 	call azar		;ba10   ; Dos numeros, en B y C
 	ld c,a			;ba13
 	ld a,b			;ba14
-	and 007h		;ba15   ; ¿justo en una casilla?
+	and 007h		;ba15   ; de 0 a 7
 	inc a			;ba17
 	add a,c			;ba18   ; mas lo que ya tuviera
 	cp 030h		;ba19
@@ -6428,7 +6428,7 @@ le_has_dado:
 	sub 003h		;ba61   ; cuanto se ha pasado de lejos
 	ld c,a			;ba63
 	ld a,b			;ba64
-	and 007h		;ba65   ; ¿justo en una casilla?
+	and 007h		;ba65   ; de 0 a 7
 	cp c			;ba67
 	jr nc,le_hace_algo		;ba68
 	pop bc			;ba6a

@@ -662,7 +662,7 @@ C 0x997D la velocidad de cada nave
 C 0x9980 la de esa nave
 C 0x9981 la velocidad de cada nave
 C 0x9982 Dos numeros, en B y C
-C 0x9986 ¿justo en una casilla?
+C 0x9986 de 0 a 7
 C 0x998B tres veces la dificultad
 L 0x9992 su_velocidad
 C 0x9992 la velocidad maxima de cada nave
@@ -2697,7 +2697,7 @@ C 0xBA0B averia de cada escudo: lo que falta para arreglarlo
 C 0xBA0E la de ese aparato
 C 0xBA0F averia de cada escudo: lo que falta para arreglarlo
 C 0xBA10 Dos numeros, en B y C
-C 0xBA15 ¿justo en una casilla?
+C 0xBA15 de 0 a 7
 C 0xBA18 mas lo que ya tuviera
 L 0xBA1F apuntala_2
 C 0xBA20 las averias que has tenido
@@ -2728,7 +2728,7 @@ C 0xBA58 la de esa nave
 C 0xBA59 Dos numeros, en B y C
 C 0xBA5D de lejos, a veces no hace nada
 C 0xBA61 cuanto se ha pasado de lejos
-C 0xBA65 ¿justo en una casilla?
+C 0xBA65 de 0 a 7
 L 0xBA6C le_hace_algo
 C 0xBA6F A, de 0 a 13
 C 0xBA72 que escudo del enemigo te da la cara
