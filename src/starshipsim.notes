@@ -1,0 +1,3014 @@
+# Notas de Starship Simulator. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB" y la direccion de INIT, 8010h
+D 0x8258 0x82B8 letreros_del_titulo "STARSHIP SIMULATOR", "ASCII CORPORATION Presents", "by Gilman G. Louie", "(c)Copyright 1984" y "by NEXA CORPORATION"
+D 0x834F 0x8364 letras_de_la_cabina "SHLD", "BEAM", "ENG", "1234" y "BMEGBT"
+D 0x83F6 0x8866 cabina_empaquetada Cuantas casillas iguales, o cuantas distintas
+D 0x8866 0x9023 dibujos_de_la_cabina Los que va gastando
+D 0x9023 0x90E4 mapa_de_los_sprites Cuantos ceros y cuantos bytes, por turno
+D 0x90E4 0x9390 dibujos_de_los_sprites Las naves, de lejos y de cerca, y los disparos
+D 0x9390 0x9393 tres_bytes_sueltos
+D 0x97E8 0x97ED a_que_distancia_da
+D 0x97ED 0x97F2 lo_cerca_que_tiene_que_pasar
+D 0x97F2 0x97F7 escalones_de_distancia
+D 0x9B21 0x9B27 dibujo_del_destello
+D 0x9C80 0x9C88 nave_de_cerca Un dibujo por cada lado
+D 0x9C9A 0x9CA2 nave_a_media_distancia
+D 0x9CB4 0x9CB8 nave_de_lejos
+D 0x9DD8 0x9DDC rumbos_de_la_maniobra Delante, a un lado, detras y al otro
+D 0xA257 0xA296 senos_de_un_cuarto
+D 0xA296 0xA299 fin_de_los_senos
+D 0xA299 0xA319 tangentes Para sacar el angulo
+D 0xA91D 0xA931 escalas_del_radar De 10h a 500h y vuelta, una por cifra
+D 0xB243 0xB24A donde_va_el_color_de_cada_piloto
+D 0xB2B3 0xB333 dibujos_de_los_disparos_tuyos Los rayos, los torpedos y su estela
+D 0xB52A 0xB542 tres_cuadros_del_ordenador
+D 0xBCE5 0xBD1D letreros_del_final "RANGER DESTROYED IN ACTION", "CONGRATULATIONS", "MISSION COMPLETED"
+D 0xBD1D 0xBD29 letreros_de_la_puntuacion "HIGH RATING:"
+D 0xBDD9 0xBDDE registros_del_sonido Del 10 al 6, al reves
+D 0xBE18 0xBE5E catorce_ruidos De cinco en cinco: voz, duracion, cada cuanto y su rutina
+D 0xBEE0 0xBEE7 envolvente_del_aviso
+D 0xBF31 0xBF34 ajuste_de_un_ruido
+D 0xBF48 0xBF4D ajuste_de_un_ruido_2
+D 0xBFAA 0xBFB3 ajuste_de_un_ruido_3
+D 0xBFD1 0xBFDB ajuste_de_un_ruido_4
+D 0xBFDB 0xBFEF tonos_de_los_cuatro_avisos
+D 0xBFEF 0xC000 relleno Ceros
+B 0x8010 ===== EL ARRANQUE =====
+L 0x8010 inicio
+C 0x8010 sin record
+C 0x8013 el record
+C 0x8016 RET en toda la pagina C0h: los ganchos no hacen nada
+C 0x8018 los ganchos: todo RET
+L 0x801B otra_partida Aqui vuelve tambien la tecla DEL
+C 0x801B los ganchos: todo RET
+C 0x801D Aqui vuelve tambien la tecla DEL
+L 0x801F otra_partida_p1
+C 0x801F sin gancho, mientras
+C 0x8021 el gancho de la interrupcion
+C 0x8028 Menos el record
+C 0x802E Menos el record
+L 0x8034 no_llega_aqui
+L 0x8037 desempaqueta_la_cabina
+C 0x8037 para desempaquetar la cabina
+C 0x803A por que dibujo va
+C 0x8040 donde va en la pantalla
+C 0x8043 donde va en la pantalla
+C 0x8046 lo que queda por desempaquetar
+L 0x8049 otro_trozo
+C 0x8049 cuantas
+C 0x804A cero: se acabo
+C 0x804F ¿negativo?
+L 0x8059 casillas_iguales
+L 0x805C el_trozo_siguiente
+C 0x805E pasa al siguiente
+L 0x8062 ya_esta
+L 0x8063 repite_una_casilla
+L 0x8065 otra_igual
+C 0x8065 por que dibujo va
+C 0x8068 la misma, otra vez
+C 0x8069 De arriba abajo, columna a columna
+C 0x806E por que dibujo va
+C 0x8073 por que dibujo va
+L 0x8079 casillas_distintas
+L 0x807D otra_distinta
+C 0x807D por que dibujo va
+C 0x8081 por que dibujo va
+C 0x8086 por que dibujo va
+C 0x808A De arriba abajo, columna a columna
+L 0x8091 pinta_una_casilla De arriba abajo, columna a columna
+C 0x8091 donde va en la pantalla
+C 0x8094 donde va en la pantalla
+C 0x8099 para desempaquetar
+C 0x809F donde se escribe
+C 0x80A6 donde va en la pantalla
+C 0x80A9 ocho puntos a la derecha
+C 0x80AB donde va en la pantalla
+C 0x80B0 donde va en la pantalla
+C 0x80B4 donde va en la pantalla
+C 0x80B7 la pantalla tiene 256 de ancho
+C 0x80BB a cero
+C 0x80BD donde va en la pantalla
+C 0x80C0 donde va en la pantalla
+C 0x80C4 donde va en la pantalla
+L 0x80C7 no_cambia
+L 0x80C8 prepara_la_pantalla
+C 0x80CE Del 0 al 255, en los tres tercios
+C 0x80D4 los dibujos
+C 0x80D7 para desempaquetar la cabina
+C 0x80DB y como se reparten
+C 0x80DE lo que queda por desempaquetar
+L 0x80F2 cada_casilla_con_su_dibujo Del 0 al 255, en los tres tercios
+L 0x80F5 otra_casilla
+C 0x80FA ¿es cero?
+L 0x8105 diez_pitidos_sin_usar
+L 0x8107 otro_pitido
+L 0x8110 pinta_un_cuadro_de_color C columnas de ancho, D filas
+C 0x8112 por 2
+C 0x8116 por 2
+C 0x811A por 2
+L 0x811E otra_fila
+C 0x8120 BC bytes, con A
+L 0x812A colores_de_la_cabina
+C 0x812A fondo azul oscuro
+C 0x8132 letras grises
+C 0x813A gris sobre azul
+C 0x8142 BC bytes, con A
+C 0x8145 la ventana, por ahora
+C 0x8153 C columnas de ancho, D filas
+C 0x815D C columnas de ancho, D filas
+C 0x8160 los cuadros de la energia
+C 0x8169 C columnas de ancho, D filas
+C 0x8175 C columnas de ancho, D filas
+C 0x8181 C columnas de ancho, D filas
+C 0x8184 lo rojo
+C 0x8189 dos caracteres
+C 0x818C BC bytes, con A
+C 0x8194 dos caracteres
+C 0x8197 BC bytes, con A
+C 0x819F dos caracteres
+C 0x81A2 BC bytes, con A
+C 0x81AA 32 bytes
+C 0x81AD BC bytes, con A
+C 0x81B5 32 bytes
+C 0x81B8 BC bytes, con A
+C 0x81C0 32 bytes
+C 0x81C3 BC bytes, con A
+L 0x81C7 estira_una_letra Cada punto, con el grosor que se pida
+C 0x81C9 para apuntar
+L 0x81CC otra_linea
+C 0x81CE cuantos puntos de ancho de mas
+L 0x81D2 otra_vez_la_misma_linea
+C 0x81D2 ocho puntos de la letra
+L 0x81D9 otro_punto
+C 0x81DA este punto, encendido?
+C 0x81DF cuantos puntos de ancho de mas
+C 0x81E8 para apuntar
+C 0x81EC para apuntar
+C 0x81F1 X del que mira; en el titulo, el grosor de la letra
+L 0x8203 escribe_en_grande
+C 0x8203 para apuntar
+C 0x8206 cuantos puntos de ancho de mas
+C 0x8209 ocho lineas por el alto de la letra
+C 0x820C para apuntar
+L 0x820F otra_letra
+C 0x8211 la letra
+C 0x8219 ocho bytes cada una
+C 0x821C las letras de la BIOS
+C 0x8224 para apuntar
+C 0x8228 Cada punto, con el grosor que se pida
+C 0x822B para apuntar
+C 0x822E para apuntar
+C 0x8233 para apuntar
+L 0x823C pinta_un_punto_gordo
+C 0x8240 para apuntar
+C 0x8244 cuantos puntos de ancho de mas
+L 0x8248 otro_punto_2
+C 0x824B donde va
+C 0x8251 un punto mas a la derecha
+L 0x82B8 titulo
+C 0x82BB X del que mira; en el titulo, el grosor de la letra
+C 0x82C1 cuantos puntos de ancho de mas
+C 0x82CA "ASCII CORPORATION"
+C 0x82D0 C letras, desde IY
+C 0x82D6 "Presents"
+C 0x82DC IY, cuales; C, cuantas
+C 0x82E2 X del que mira; en el titulo, el grosor de la letra
+C 0x82EF cuantos puntos de ancho de mas
+C 0x82F2 "STARSHIP"
+C 0x82F7 C letras, desde IY
+C 0x8300 letreros del titulo
+C 0x8304 "SIMULATOR"
+C 0x8306 C letras, desde IY
+C 0x830C "by Gilman G. Louie"
+C 0x8311 cuantos puntos de ancho de mas
+C 0x8314 X del que mira; en el titulo, el grosor de la letra
+C 0x831E C letras, desde IY
+C 0x8324 X del que mira; en el titulo, el grosor de la letra
+C 0x832A "(c)Copyright 1984"
+C 0x8330 IY, cuales; C, cuantas
+C 0x8339 "by NEXA CORPORATION"
+C 0x833F C letras, desde IY
+C 0x8342 el muro numero 27
+C 0x834B C columnas de ancho, D filas
+L 0x8364 letras_de_los_mandos
+C 0x8367 cuantos puntos de ancho de mas
+C 0x836B X del que mira; en el titulo, el grosor de la letra
+C 0x8374 "SHLD"
+C 0x8376 letras de la cabina
+C 0x837A C letras, desde IY
+C 0x8383 "BEAM"
+C 0x8385 C letras, desde IY
+C 0x838E "ENG"
+C 0x8390 C letras, desde IY
+C 0x8399 "1"
+C 0x839B C letras, desde IY
+C 0x83A4 "2"
+C 0x83A6 C letras, desde IY
+C 0x83AF "3"
+C 0x83B1 C letras, desde IY
+C 0x83BA "4"
+C 0x83BC C letras, desde IY
+C 0x83C5 "BM", el rayo
+C 0x83C7 C letras, desde IY
+C 0x83D0 "EG", el motor
+C 0x83D2 C letras, desde IY
+C 0x83DB "BT", la bateria
+C 0x83DD C letras, desde IY
+L 0x83E1 borra_la_memoria Menos el record
+C 0x83E4 el record
+L 0x83E8 borra_otro
+C 0x83E8 el muro numero 0
+C 0x83ED hasta C0FFh
+C 0x83F1 el record
+B 0x9393 ===== EL COMBATE =====
+L 0x9393 una_vuelta_del_combate
+C 0x9393 lo que queda del fogonazo
+C 0x9396 ¿hay fogonazo?
+C 0x939A lo que queda del fogonazo
+C 0x939D se apaga el fogonazo
+L 0x93A0 apaga_los_destellos
+C 0x93A0 lo que queda del destello de cada impacto
+C 0x93A3 lo que queda del destello de cada impacto
+C 0x93A7 lo que queda del destello de cada impacto
+L 0x93A8 y_el_otro
+L 0x93AE mueve_a_los_enemigos
+C 0x93AE torpedos y rayos
+C 0x93B4 Dos numeros, en B y C
+C 0x93B8 de vez en cuando, otra maniobra
+C 0x93BD gancho vacio: en C021h solo hay un RET
+C 0x93C0 dos enemigos, como mucho
+L 0x93C3 otro_enemigo
+C 0x93C3 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x93C6 la de esa nave
+C 0x93C7 gancho vacio: en C025h solo hay un RET
+C 0x93CE Los dos trozos
+L 0x93D3 piensa_y_se_mueve
+C 0x93D3 a veces, otra orden
+C 0x93D6 que hace
+C 0x93D9 Con su rumbo y su velocidad
+L 0x93DC el_enemigo_siguiente
+C 0x93DF gancho vacio: en C029h solo hay un RET
+C 0x93E5 y ahora, tu nave
+C 0x93E8 Con su rumbo y su velocidad
+L 0x93EE pinta_otro_enemigo
+C 0x93EE si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x93F1 la de esa nave
+C 0x93F2 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x93F6 Angulos y distancia
+C 0x93F9 a lo ancho y a lo alto
+C 0x93FC Delante, detras o a un lado
+C 0x93FF De angulos a puntos
+C 0x9402 gancho vacio: en C02Dh solo hay un RET
+C 0x9405 Segun la distancia
+C 0x9408 gancho vacio: en C031h solo hay un RET
+C 0x940B lo borra y lo pinta
+L 0x940E el_siguiente_por_pintar
+C 0x9411 D, F o el segundo boton
+C 0x9414 Espacio, MAYUS o el boton
+C 0x9417 Mas de siete en nueve vueltas: averia
+C 0x941A torpedos y rayos
+L 0x942A disparan_los_enemigos
+C 0x942A los disparos del enemigo: en el aire
+C 0x942E los disparos del enemigo: lo que falta para que lleguen
+C 0x9438 si sigue vivo: 0, tu; 1 y 2, los enemigos
+L 0x943B mira_si_dispara
+C 0x943B si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x943F que escudo del enemigo te da la cara
+C 0x9442 la de esa nave
+C 0x9443 que escudo del enemigo te da la cara
+C 0x944C que les has estropeado a los enemigos
+C 0x944F la de ese enemigo
+C 0x9450 que les has estropeado a los enemigos
+C 0x9453 le has estropeado el canon
+C 0x9456 Dos numeros, en B y C
+C 0x945B una de cada doce veces
+L 0x9470 prepara_el_disparo
+C 0x9470 la distancia a cada nave
+C 0x9473 la de esa nave
+C 0x9474 la de esa nave
+C 0x9475 la distancia a cada nave
+C 0x9476 demasiado lejos
+C 0x947A por 4
+C 0x947C cuanto mas lejos, mas tarda
+C 0x9481 FFh: si
+C 0x9486 por donde se ve cada cosa, a lo ancho
+C 0x9489 la de esa nave o ese disparo
+C 0x948A por donde se ve cada cosa, a lo ancho
+C 0x948B por donde se ve cada cosa, a lo ancho
+C 0x948E la de esa nave o ese disparo
+C 0x948F por donde se ve cada cosa, a lo ancho
+C 0x9490 por donde se ve cada cosa, a lo alto
+C 0x9493 la de esa nave o ese disparo
+C 0x9494 por donde se ve cada cosa, a lo alto
+C 0x9495 por donde se ve cada cosa, a lo alto
+C 0x9498 la de esa nave o ese disparo
+C 0x9499 por donde se ve cada cosa, a lo alto
+L 0x949A el_otro_enemigo
+C 0x949A los disparos del enemigo: en el aire
+C 0x94A0 los disparos del enemigo: lo que falta para que lleguen
+C 0x94A4 si sigue vivo: 0, tu; 1 y 2, los enemigos
+L 0x94AB mueve_los_disparos_enemigos
+C 0x94AD por donde se ve cada cosa, a lo ancho
+C 0x94B0 por donde se ve cada cosa, a lo alto
+C 0x94B3 los disparos del enemigo: en el aire
+C 0x94B7 los disparos del enemigo: lo que falta para que lleguen
+L 0x94BB otro_disparo_enemigo
+C 0x94C3 Dos numeros, en B y C
+C 0x94C7 tiembla un punto
+C 0x94D0 Dos numeros, en B y C
+C 0x94DD lo que giras
+C 0x94E7 lo que subes o bajas el morro
+C 0x94EA cambia de signo
+C 0x94EE el cabeceo de cada nave
+C 0x94F8 ¿negativo?
+C 0x94FC ha llegado
+L 0x9500 el_disparo_siguiente
+C 0x9500 el de antes
+C 0x9506 quedan?
+L 0x950A pinta_los_disparos_enemigos
+C 0x950D los disparos del enemigo: lo que falta para que lleguen
+C 0x9511 los disparos del enemigo: en el aire
+L 0x9514 pinta_otro_disparo
+C 0x9515 los disparos del enemigo: en el aire
+C 0x951B De angulos a puntos
+C 0x951E su columna en la pantalla; FFh, no se ve
+C 0x9522 la de esa nave o ese disparo
+C 0x9523 su columna en la pantalla; FFh, no se ve
+C 0x9532 su columna en la pantalla; FFh, no se ve
+C 0x9535 su linea en la pantalla
+C 0x9538 la de esa nave o ese disparo
+C 0x9539 su linea en la pantalla
+C 0x9544 su linea en la pantalla
+C 0x954A de lejos, pequeno
+L 0x9552 su_tamano
+C 0x9554 cambia de signo
+C 0x9559 parpadeo de los disparos del enemigo
+C 0x955C cambia de signo
+L 0x955F apunta_el_sprite
+C 0x9560 los sprites
+C 0x956A color
+C 0x956C color
+C 0x956F dibujo
+C 0x9571 su columna en la pantalla; FFh, no se ve
+C 0x9576 su linea en la pantalla
+L 0x957A el_siguiente_disparo
+C 0x9584 parpadeo de los disparos del enemigo
+C 0x9587 ¿que dibujo toca?
+C 0x958A cambia de dibujo cada vez
+C 0x958C parpadeo de los disparos del enemigo
+L 0x9590 el_primer_dibujo
+C 0x9590 a cero
+C 0x9592 parpadeo de los disparos del enemigo
+L 0x9596 no_se_ve
+C 0x9598 el de HL
+L 0x959D ha_llegado_un_disparo
+C 0x959D a cero
+C 0x959F ya no vuela
+C 0x95A9 y te da
+L 0x95B4 color_de_la_ventana E: el fogonazo
+C 0x95B7 ocho lineas: un caracter
+C 0x95BB BC bytes, con A
+L 0x95C3 otra_fila_de_la_ventana
+C 0x95C8 BC bytes, con A
+C 0x95CB 32 bytes
+C 0x95D7 ocho lineas: un caracter
+C 0x95DB BC bytes, con A
+L 0x95E3 otra_fila_de_abajo
+C 0x95E8 BC bytes, con A
+C 0x95EB 32 bytes
+L 0x95F5 mueve_tus_diez_disparos
+L 0x95F7 otro_de_los_diez
+C 0x95F7 cuantos quedan
+L 0x9600 refresca_el_radar
+C 0x9600 FFh: si
+C 0x9602 FFh, borrar
+C 0x9605 De arriba, y de lado
+C 0x9608 segun la escala
+C 0x960B a cero
+C 0x960D FFh, borrar
+C 0x9610 De arriba, y de lado
+L 0x9614 mueve_un_disparo_tuyo
+C 0x9614 de que disparo tuyo toca ocuparse
+C 0x961C a cero
+L 0x961E cual_toca
+C 0x961E de que disparo tuyo toca ocuparse
+C 0x9621 A, en DE
+C 0x9624 si va por el aire cada disparo tuyo
+C 0x9627 la de ese sitio
+C 0x9628 si va por el aire cada disparo tuyo
+C 0x9629 no esta en el aire
+C 0x962B FFh, borrar
+C 0x962F de donde salen los dibujos
+C 0x9633 otro sitio para montar dibujos
+C 0x9636 donde se montan
+C 0x963C para montar un dibujo que no cae en su sitio
+C 0x963F donde se montan
+C 0x9643 de donde salen los dibujos
+C 0x9647 FFh, borrar
+L 0x964B sube_hacia_el_centro
+C 0x964B FFh: si
+C 0x964D FFh, borrar
+C 0x9650 Una por cada lado
+C 0x9653 a cero
+C 0x9655 FFh, borrar
+C 0x9658 linea de cada disparo tuyo
+C 0x965B la de ese disparo
+C 0x965C linea de cada disparo tuyo
+C 0x965D siete puntos mas arriba
+C 0x965F linea de cada disparo tuyo
+C 0x9660 ya esta en el centro
+C 0x9665 cuanto mas cerca, mas pequeno
+L 0x966D a_media_distancia
+L 0x9675 lejos
+L 0x967D muy_lejos
+L 0x967F el_dibujo_que_toca
+C 0x9680 columna de cada disparo tuyo
+C 0x9683 la de ese disparo
+C 0x9684 columna de cada disparo tuyo
+C 0x9685 y siete a la derecha: el otro sale al reves
+C 0x9687 columna de cada disparo tuyo
+C 0x9688 de que disparo tuyo toca ocuparse
+C 0x968B del 6 en adelante, rayos
+C 0x968F con que postura va cada torpedo
+C 0x9692 la de ese disparo
+C 0x9693 con que postura va cada torpedo
+C 0x9697 con que postura va cada torpedo
+L 0x969F la_otra_postura
+L 0x96A3 es_un_rayo
+L 0x96A5 apuntalo_y_pintalo
+C 0x96A6 el dibujo de cada disparo tuyo
+C 0x96A9 la de ese disparo
+C 0x96AA el dibujo de cada disparo tuyo
+C 0x96AB Una por cada lado
+L 0x96AF pinta_las_dos_mitades Una por cada lado
+C 0x96B2 de donde salen los dibujos
+C 0x96B5 columna de cada disparo tuyo
+C 0x96B8 la de ese disparo
+C 0x96B9 columna de cada disparo tuyo
+C 0x96BB linea de cada disparo tuyo
+C 0x96BE la de ese disparo
+C 0x96BF linea de cada disparo tuyo
+C 0x96C1 el dibujo de cada disparo tuyo
+C 0x96C4 la de ese disparo
+C 0x96C5 el dibujo de cada disparo tuyo
+C 0x96CC B, columna; C, linea; sin sprites
+C 0x96D2 la otra, como en un espejo
+C 0x96D9 de que disparo tuyo toca ocuparse
+L 0x96E4 la_otra_mitad
+C 0x96E4 B, columna; C, linea; sin sprites
+L 0x96E9 le_ha_dado_a_un_disparo Y si esta bastante cerca, los dos desaparecen
+C 0x96EC entre 4
+L 0x96F6 segun_la_distancia
+C 0x96F8 cambia de signo
+C 0x96FB lo cerca que ha pasado
+C 0x9705 a cero
+C 0x970C el de HL
+C 0x970F si
+L 0x9712 no_le_ha_dado
+C 0x9712 no
+L 0x9715 pasa_cerca Con FFh, a menos de 17 puntos a lo ancho y 9 a lo alto del centro
+C 0x9715 su columna en la pantalla; FFh, no se ve
+C 0x9718 la de esa nave o ese disparo
+C 0x9719 su columna en la pantalla; FFh, no se ve
+C 0x971A el centro: columna 148
+C 0x971C Sin signo
+C 0x9724 su linea en la pantalla
+C 0x9727 la de esa nave o ese disparo
+C 0x9728 su linea en la pantalla
+C 0x9729 y linea 60
+C 0x972B Sin signo
+C 0x9732 lo cerca que ha pasado
+C 0x9735 si
+L 0x9738 no_pasa_cerca
+C 0x9738 no
+L 0x973B llega_al_centro
+C 0x973C si va por el aire cada disparo tuyo
+C 0x973F la de ese sitio
+C 0x9740 a cero
+C 0x9742 si va por el aire cada disparo tuyo
+C 0x9743 los disparos del enemigo: lo que falta para que lleguen
+C 0x9747 los disparos del enemigo: en el aire
+L 0x974E contra_otro_disparo
+C 0x9754 Con FFh, a menos de 17 puntos a lo ancho y 9 a lo alto del centro
+C 0x975A Y si esta bastante cerca, los dos desaparecen
+L 0x9760 el_disparo_siguiente_2
+C 0x9760 el de antes
+C 0x9767 del 9 al 6
+L 0x976D contra_otro_enemigo
+C 0x976D si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x9770 la de esa nave
+C 0x9771 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x9775 Con FFh, a menos de 17 puntos a lo ancho y 9 a lo alto del centro
+L 0x977C el_enemigo_siguiente_2
+L 0x977F nada_mas
+L 0x9781 mira_si_le_da
+C 0x9782 lo cerca que ha pasado
+C 0x9787 Entonces se afina la mitad
+C 0x978A la distancia a cada nave
+C 0x978D la de esa nave
+C 0x978E la de esa nave
+C 0x978F la distancia a cada nave
+C 0x9794 escalones de distancia
+C 0x9797 el que toca
+L 0x9798 busca_el_escalon
+C 0x9798 hasta que distancia vale
+L 0x97A4 falla
+L 0x97A6 segun_lo_lejos_que_este
+C 0x97A6 a que distancia da
+C 0x97A9 el que toca
+C 0x97AA a esa distancia, le llega?
+C 0x97AF lo cerca que tiene que pasar
+C 0x97B2 el que toca
+C 0x97B3 y ha pasado lo bastante cerca?
+C 0x97B7 lo que queda del destello de cada impacto
+C 0x97BB la de ese disparo
+C 0x97BC el destello
+C 0x97BD lo que queda del destello de cada impacto
+C 0x97BE lo que queda del destello de cada impacto
+C 0x97BF de que disparo tuyo toca ocuparse
+C 0x97C6 un torpedo quita 13
+L 0x97CA con_el_rayo
+C 0x97CA Cuanto mas cerca, mas
+L 0x97CD le_ha_dado
+C 0x97CD B, cuanto le quita
+L 0x97D4 si_ensena_el_costado Entonces se afina la mitad
+C 0x97D4 que escudo del enemigo te da la cara
+C 0x97D7 la de esa nave
+C 0x97D8 que escudo del enemigo te da la cara
+C 0x97DB delante o detras, entero
+C 0x97DE entre 2
+L 0x97E1 diferencia Sin signo
+C 0x97E2 ¿negativo?
+C 0x97E5 cambia de signo
+B 0x97F7 ===== TUS ARMAS =====
+L 0x97F7 dispara_un_torpedo D, F o el segundo boton
+C 0x97F9 1 rayo, 2 bomba, 3 torpedo, 4 salto
+C 0x97FE los torpedos que quedan; FFh, ninguno
+C 0x9801 no queda ninguno, o FFh
+C 0x9805 un torpedo
+C 0x9807 A, de 0 a 13
+C 0x980A los torpedos gastados
+C 0x980D uno gastado
+C 0x980E los torpedos gastados
+C 0x9816 D, cual
+C 0x981F los torpedos que quedan; FFh, ninguno
+L 0x9825 dispara_el_rayo Espacio, MAYUS o el boton
+C 0x9827 1 rayo, 2 bomba, 3 torpedo, 4 salto
+C 0x982A no lo toca: el piloto, como estaba
+C 0x982D distinto de cero, acabas de disparar el rayo
+C 0x9830 ¿acaba de disparar?
+C 0x9832 a cero
+C 0x9834 distinto de cero, acabas de disparar el rayo
+C 0x9837 averia del rayo
+C 0x983A ¿averiado?
+L 0x9844 color_del_rayo
+C 0x9844 la energia del rayo
+C 0x984C poca energia
+L 0x9850 sin_energia
+L 0x9857 con_energia
+L 0x985E a_disparar
+C 0x985E averia del rayo
+C 0x9861 ¿averiado?
+C 0x9863 la energia del rayo
+C 0x9868 Del 6 al 9
+C 0x986B ¿48?
+C 0x986D Del 6 al 9
+L 0x9871 busca_sitio Del 6 al 9
+C 0x9874 si va por el aire cada disparo tuyo
+C 0x9877 la de ese sitio
+L 0x9878 otro_sitio
+C 0x9878 si va por el aire cada disparo tuyo
+L 0x9884 sale_el_rayo
+C 0x9884 la energia del rayo
+C 0x9887 gasta 48
+C 0x988A sin acarreo, para restar
+C 0x988D la energia del rayo
+C 0x9893 lo que le queda
+C 0x9896 cuantos rayos seguidos
+C 0x9899 para ver si se calienta
+C 0x989A cuantos rayos seguidos
+C 0x989F distinto de cero, acabas de disparar el rayo
+C 0x98A4 A, el color
+C 0x98A7 el rayo
+C 0x98A9 A, de 0 a 13
+L 0x98AD sale_del_morro
+C 0x98AD columna de cada disparo tuyo
+C 0x98B0 la de ese disparo
+C 0x98B1 columna 100
+C 0x98B3 columna de cada disparo tuyo
+C 0x98B4 linea de cada disparo tuyo
+C 0x98B7 la de ese disparo
+C 0x98B8 linea 108
+C 0x98BA linea de cada disparo tuyo
+C 0x98BD si va por el aire cada disparo tuyo
+C 0x98C0 la de ese sitio
+C 0x98C1 si va por el aire cada disparo tuyo
+L 0x98C3 se_calienta_el_rayo Mas de siete en nueve vueltas: averia
+C 0x98C3 cuenta vueltas, para ver si el rayo se calienta
+C 0x98C7 cuenta vueltas, para ver si el rayo se calienta
+C 0x98CD cuenta vueltas, para ver si el rayo se calienta
+C 0x98D0 cuantos rayos seguidos
+C 0x98D5 a cero
+C 0x98D7 cuantos rayos seguidos
+C 0x98DD averia del rayo
+C 0x98E0 averia del rayo
+C 0x98E1 averia del rayo
+L 0x98E3 escribe_los_combates_que_quedan De cuatro en cuatro, y el resto
+C 0x98E3 los combates que quedan
+C 0x98E7 entre 4
+C 0x98F1 los combates que quedan
+L 0x98FD escribe_esa_cifra
+C 0x98FF para escribir una cifra
+C 0x9902 para escribir una cifra
+C 0x9908 IY, cuales; C, cuantas
+B 0x990B ===== EMPIEZA UN COMBATE =====
+L 0x990B coloca_a_los_enemigos Uno o dos, al azar
+C 0x990B gancho vacio: en C055h solo hay un RET
+C 0x990E Dos numeros, en B y C
+L 0x991B no_mas_de_los_que_quedan
+C 0x991C los combates que quedan
+C 0x991F las naves enemigas que quedan
+C 0x9922 las naves enemigas que quedan
+L 0x9927 o_los_dos
+C 0x9927 por 2
+C 0x9928 las naves enemigas que quedan
+L 0x992D apunta_cuantos
+C 0x992E cuantos enemigos quedan en este combate
+C 0x9931 con cuantos enemigos empezo este combate
+C 0x9938 si sigue vivo: 0, tu; 1 y 2, los enemigos
+L 0x993B quita_a_los_de_antes
+C 0x993B si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x993F cuantos enemigos quedan en este combate
+C 0x9945 tu, en medio del espacio
+C 0x9948 X de cada nave
+C 0x994B Y de cada nave
+C 0x994E Z de cada nave
+C 0x9951 Z de cada nave
+C 0x9954 Z de cada nave
+L 0x9957 coloca_uno
+C 0x9957 Dos numeros, en B y C
+C 0x995A X de cada nave
+C 0x995D la de esa nave
+C 0x995E la de esa nave
+C 0x9960 X de cada nave
+C 0x9963 a menos de 16 por 256 en cada lado
+C 0x9965 alrededor del centro
+C 0x996A Dos numeros, en B y C
+C 0x996D Y de cada nave
+C 0x9970 la de esa nave
+C 0x9971 la de esa nave
+C 0x9973 Y de cada nave
+C 0x997D la velocidad de cada nave
+C 0x9980 la de esa nave
+C 0x9981 la velocidad de cada nave
+C 0x9982 Dos numeros, en B y C
+C 0x9986 ¿justo en una casilla?
+C 0x998B tres veces la dificultad
+L 0x9992 su_velocidad
+C 0x9992 la velocidad maxima de cada nave
+C 0x9995 la de esa nave
+C 0x9996 la velocidad maxima de cada nave
+C 0x999B la dificultad, de 1 a 5
+C 0x999F lo que gira cada uno
+C 0x99A2 la de esa nave
+C 0x99A3 lo que gira cada uno
+C 0x99A4 la dificultad, de 1 a 5
+C 0x99A7 entre 4
+C 0x99AC lo que acelera cada uno
+C 0x99AF la de esa nave
+C 0x99B0 lo que acelera cada uno
+C 0x99B1 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x99B7 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0x99B8 Dos numeros, en B y C
+C 0x99C2 los escudos de los dos enemigos, cuatro cada uno
+C 0x99C6 Mas fuertes, cuanto mas dificil
+C 0x99C9 los escudos de los dos enemigos, cuatro cada uno
+C 0x99CD Mas fuertes, cuanto mas dificil
+C 0x99D3 que les has estropeado a los enemigos
+C 0x99D7 que les has estropeado a los enemigos
+C 0x99DB que les has estropeado a los enemigos
+C 0x99DF que les has estropeado a los enemigos
+C 0x99E3 Dos numeros, en B y C
+C 0x99EB empieza en 255
+C 0x99ED que les has estropeado a los enemigos
+L 0x99F0 mira_el_segundo
+C 0x99F5 empieza en 255
+C 0x99F7 que les has estropeado a los enemigos
+L 0x99FA ya_estan
+L 0x99FB escudos_del_enemigo Mas fuertes, cuanto mas dificil
+C 0x99FB Dos numeros, en B y C
+C 0x99FF delante: de 90 a 217
+C 0x9A03 ocho veces la dificultad
+C 0x9A06 ocho veces la dificultad
+C 0x9A0B los otros: de 92 a 155
+C 0x9A0F ocho veces la dificultad
+C 0x9A13 Dos numeros, en B y C
+L 0x9A29 cambia_la_maniobra
+C 0x9A29 Dos numeros, en B y C
+L 0x9A30 otra_maniobra
+C 0x9A35 para la maniobra
+C 0x9A38 la de esa nave
+C 0x9A39 para la maniobra
+L 0x9A3B no_lo_llama_nadie
+C 0x9A40 A, en DE
+C 0x9A43 32 bytes por dibujo
+C 0x9A47 cabecera
+C 0x9A4C para apuntar
+L 0x9A57 giro_yo_y_gira_todo
+C 0x9A57 lo que giras
+C 0x9A5A por 2
+C 0x9A5B cambia de signo
+C 0x9A5D hacia donde apunta cada nave; la primera, la tuya
+C 0x9A60 hacia donde apunta cada nave; la primera, la tuya
+C 0x9A61 hacia donde apunta cada nave; la primera, la tuya
+C 0x9A62 lo que subes o bajas el morro
+C 0x9A65 ¿se mueve?
+C 0x9A68 el cabeceo de cada nave
+C 0x9A6C el cabeceo de cada nave
+L 0x9A70 dos_bits_al_azar
+C 0x9A70 Dos numeros, en B y C
+L 0x9A77 dos_ordenes_al_azar
+C 0x9A77 Dos numeros, en B y C
+C 0x9A7D lo que hace cada enemigo, al azar
+C 0x9A83 lo que hace cada enemigo, al azar
+L 0x9A87 de_que_lado_lo_ves Ocho lados
+C 0x9A87 que lado te ensena cada nave
+C 0x9A8A la de esa nave
+C 0x9A8B que lado te ensena cada nave
+L 0x9A9D que_escudo_ensena
+C 0x9A9D que escudo del enemigo te da la cara
+C 0x9AA0 la de esa nave
+C 0x9AA1 que escudo del enemigo te da la cara
+L 0x9AA3 dibuja_la_nave_en_dos_trozos
+C 0x9AA6 FFh: si
+C 0x9AA8 lo cerca que ha pasado
+C 0x9AAF lo cerca que ha pasado
+C 0x9AB8 el de HL
+L 0x9ABD el_segundo_trozo
+C 0x9AC1 dieciseis puntos a la derecha
+C 0x9AC6 Y si se sale de la ventana, recorta el dibujo
+L 0x9ACB dibuja_la_nave_en_uno
+C 0x9AD3 el de HL
+L 0x9AD8 dibuja_un_trozo
+C 0x9AD8 su columna en la pantalla; FFh, no se ve
+C 0x9ADB la de esa nave o ese disparo
+C 0x9ADC su columna en la pantalla; FFh, no se ve
+C 0x9AE4 su linea en la pantalla
+C 0x9AE7 la de esa nave o ese disparo
+C 0x9AE8 su linea en la pantalla
+C 0x9AEC lo que queda del destello de cada impacto
+C 0x9AEF la de ese disparo
+C 0x9AF0 lo que queda del destello de cada impacto
+C 0x9AF7 entre 2
+L 0x9AFF con_el_destello
+C 0x9B00 dibujo del destello
+L 0x9B0C ponlo
+C 0x9B0D por 2
+C 0x9B14 Y si se sale de la ventana, recorta el dibujo
+C 0x9B17 a cero
+C 0x9B19 lo cerca que ha pasado
+L 0x9B27 quitalo Los dos trozos
+C 0x9B29 por 2
+C 0x9B2B el de HL
+C 0x9B31 el de HL
+L 0x9B37 donde_se_ve De angulos a puntos
+C 0x9B37 por donde se ve cada cosa, a lo alto
+C 0x9B3A la de esa nave o ese disparo
+C 0x9B3B por donde se ve cada cosa, a lo alto
+C 0x9B40 fuera de la ventana
+C 0x9B46 lo de arriba, arriba
+C 0x9B48 su linea en la pantalla
+C 0x9B4B la de esa nave o ese disparo
+C 0x9B4C su linea en la pantalla
+C 0x9B4D por donde se ve cada cosa, a lo ancho
+C 0x9B50 la de esa nave o ese disparo
+C 0x9B51 por donde se ve cada cosa, a lo ancho
+C 0x9B58 dos puntos por unidad
+C 0x9B5C cambia de signo
+C 0x9B5E su columna en la pantalla; FFh, no se ve
+C 0x9B61 la de esa nave o ese disparo
+C 0x9B62 su columna en la pantalla; FFh, no se ve
+L 0x9B64 no_se_ve_2
+C 0x9B66 su columna en la pantalla; FFh, no se ve
+C 0x9B69 la de esa nave o ese disparo
+C 0x9B6A su columna en la pantalla; FFh, no se ve
+L 0x9B6C por_que_lado_esta Delante, detras o a un lado
+C 0x9B6C por donde se ve cada cosa, a lo ancho
+C 0x9B6F la de esa nave o ese disparo
+C 0x9B70 para apuntar
+C 0x9B76 por que lado tuyo esta cada uno: 0 delante, 1, 2 detras, 3
+C 0x9B79 la de ese enemigo
+C 0x9B7B por que lado tuyo esta cada uno: 0 delante, 1, 2 detras, 3
+C 0x9B80 que lado te ensena cada nave
+C 0x9B83 la de esa nave
+C 0x9B84 para apuntar
+C 0x9B8A que escudo del enemigo te da la cara
+C 0x9B8D la de esa nave
+C 0x9B8F que escudo del enemigo te da la cara
+L 0x9B91 en_que_cuarto
+C 0x9B91 para apuntar
+C 0x9B94 el angulo
+C 0x9B95 un octavo de vuelta
+C 0x9B99 los dos bits de arriba
+L 0x9BA2 no_lo_llama_nadie_2
+L 0x9BA8 direccion_desde_tu_morro
+C 0x9BA8 en que direccion esta cada nave
+C 0x9BAB la de esa nave
+C 0x9BAC en que direccion esta cada nave
+C 0x9BAE hacia donde apunta cada nave; la primera, la tuya
+C 0x9BB1 hacia donde apunta cada nave; la primera, la tuya
+C 0x9BB2 por donde se ve cada cosa, a lo ancho
+C 0x9BB5 la de esa nave o ese disparo
+C 0x9BB6 por donde se ve cada cosa, a lo ancho
+C 0x9BB7 hacia donde apunta cada nave; la primera, la tuya
+C 0x9BBA la de esa nave
+C 0x9BBB hacia donde apunta cada nave; la primera, la tuya
+C 0x9BBC cambia de signo
+C 0x9BC1 que lado te ensena cada nave
+C 0x9BC4 la de esa nave
+C 0x9BC5 que lado te ensena cada nave
+C 0x9BC6 a que altura esta cada nave
+C 0x9BC9 la de esa nave
+C 0x9BCA a que altura esta cada nave
+C 0x9BCB el cabeceo de cada nave
+C 0x9BCE el cabeceo de cada nave
+C 0x9BCF por donde se ve cada cosa, a lo alto
+C 0x9BD2 la de esa nave o ese disparo
+C 0x9BD3 por donde se ve cada cosa, a lo alto
+L 0x9BD5 calcula_donde_esta Angulos y distancia
+C 0x9BD6 X de cada nave
+C 0x9BD9 X del que mira; en el titulo, el grosor de la letra
+C 0x9BDC Y de cada nave
+C 0x9BDF Y del que mira
+C 0x9BE2 Z de cada nave
+C 0x9BE5 Z del que mira
+C 0x9BEA X de cada nave
+C 0x9BED la de esa nave
+C 0x9BEE X de cada nave
+C 0x9BEF X del mirado
+C 0x9BF4 X del mirado
+C 0x9BF7 Y de cada nave
+C 0x9BFA la de esa nave
+C 0x9BFB Y de cada nave
+C 0x9BFC Y del mirado
+C 0x9C01 Y del mirado
+C 0x9C04 Z de cada nave
+C 0x9C07 la de esa nave
+C 0x9C08 Z de cada nave
+C 0x9C09 Z del mirado
+C 0x9C0E Z del mirado
+C 0x9C11 dos angulos y HL
+C 0x9C16 en que direccion esta cada nave
+C 0x9C19 la de esa nave
+C 0x9C1A el angulo a lo ancho
+C 0x9C1D en que direccion esta cada nave
+C 0x9C1E a que altura esta cada nave
+C 0x9C21 la de esa nave
+C 0x9C22 el angulo a lo alto
+C 0x9C25 a que altura esta cada nave
+C 0x9C26 la diferencia en X
+C 0x9C29 un lado, para la hipotenusa
+C 0x9C2C la diferencia en Y
+C 0x9C2F el otro lado
+C 0x9C32 la diferencia en Z
+C 0x9C35 y el tercero
+C 0x9C38 Raiz de los tres cuadrados
+C 0x9C3D la distancia a cada nave
+C 0x9C40 la de esa nave
+C 0x9C41 la de esa nave
+C 0x9C43 la distancia a cada nave
+L 0x9C47 dibuja_al_enemigo Segun la distancia
+C 0x9C47 la distancia a cada nave
+C 0x9C4A la de esa nave
+C 0x9C4B la de esa nave
+C 0x9C4C la distancia a cada nave
+C 0x9C51 a menos de 256?
+C 0x9C54 Ocho lados
+C 0x9C58 por 2
+L 0x9C5D a_media_distancia_2
+C 0x9C61 Ocho lados
+L 0x9C70 de_lado_entero
+L 0x9C72 pintalo
+L 0x9C75 de_otro_lado
+C 0x9C77 nave de cerca
+C 0x9C7A el que toca
+L 0x9C88 mas_lejos
+C 0x9C8C Ocho lados
+C 0x9C91 nave a media distancia
+C 0x9C94 el que toca
+L 0x9CA2 mas_lejos_todavia
+C 0x9CAB nave de lejos
+C 0x9CAE el que toca
+L 0x9CB8 un_punto
+C 0x9CB8 ni eso
+C 0x9CBA Los dos trozos
+L 0x9CC2 quita_un_sprite
+C 0x9CC3 por 4
+C 0x9CC5 los sprites
+C 0x9CC9 fuera de la pantalla
+L 0x9CCE busca_la_distancia
+C 0x9CCE la diferencia en X
+C 0x9CD1 un lado, para la hipotenusa
+C 0x9CD4 la diferencia en Y
+C 0x9CD7 el otro lado
+C 0x9CDA la diferencia en Z
+C 0x9CDD y el tercero
+C 0x9CE1 Raiz de los tres cuadrados
+C 0x9CE5 HL entre 4
+C 0x9CED ¿es cero?
+L 0x9CF5 lo_mas_que_cabe
+L 0x9CF7 y_acelera
+B 0x9CFA ===== COMO PIENSA EL ENEMIGO =====
+L 0x9CFA maniobra
+C 0x9CFB lo que hace cada enemigo, al azar
+C 0x9CFE la de esa nave
+C 0x9CFF lo que le ha tocado
+L 0x9D08 sigue_a_lo_suyo
+C 0x9D10 para la maniobra
+L 0x9D13 se_pone_a_tu_lado
+C 0x9D13 Delante, detras o a un lado, dieciseis pasos mas alla
+C 0x9D16 X del punto al que va el enemigo
+C 0x9D19 X del mirado
+C 0x9D1C Y del punto al que va el enemigo
+C 0x9D1F Y del mirado
+C 0x9D22 Z del punto al que va el enemigo
+C 0x9D25 Z del mirado
+L 0x9D2A va_a_por_ti
+C 0x9D2A X de cada nave
+C 0x9D2D X del mirado
+C 0x9D30 Y de cada nave
+C 0x9D33 Y del mirado
+C 0x9D36 Z de cada nave
+C 0x9D39 Z del mirado
+L 0x9D3C calcula_el_rumbo
+C 0x9D3C X de cada nave
+C 0x9D3F la de esa nave
+C 0x9D40 la de esa nave
+C 0x9D41 X de cada nave
+C 0x9D42 X del que mira; en el titulo, el grosor de la letra
+C 0x9D47 X del que mira; en el titulo, el grosor de la letra
+C 0x9D4A Y de cada nave
+C 0x9D4D la de esa nave
+C 0x9D4E la de esa nave
+C 0x9D4F Y de cada nave
+C 0x9D50 Y del que mira
+C 0x9D55 Y del que mira
+C 0x9D58 Z de cada nave
+C 0x9D5B la de esa nave
+C 0x9D5C la de esa nave
+C 0x9D5D Z de cada nave
+C 0x9D5E Z del que mira
+C 0x9D63 Z del que mira
+C 0x9D66 dos angulos y HL
+C 0x9D6A el angulo a lo ancho
+C 0x9D6E el angulo a lo alto
+L 0x9D78 un_punto_cerca_de_ti Delante, detras o a un lado, dieciseis pasos mas alla
+C 0x9D79 rumbos de la maniobra
+C 0x9D7C A, en DE
+C 0x9D81 hacia donde apunta cada nave; la primera, la tuya
+C 0x9D84 hacia donde apunta cada nave; la primera, la tuya
+C 0x9D85 el rumbo del punto al que va el enemigo
+C 0x9D89 Dos numeros, en B y C
+C 0x9D8F un poco mas arriba o mas abajo
+C 0x9D91 el cabeceo de cada nave
+C 0x9D94 el cabeceo de cada nave
+C 0x9D96 el cabeceo del punto al que va el enemigo
+C 0x9D99 X de cada nave
+C 0x9D9C X del punto al que va el enemigo
+C 0x9D9F Y de cada nave
+C 0x9DA2 Y del punto al que va el enemigo
+C 0x9DA5 Z de cada nave
+C 0x9DA8 Z del punto al que va el enemigo
+C 0x9DAC la velocidad del punto al que va el enemigo
+C 0x9DAF su ultimo byte: como va
+C 0x9DB2 Con su rumbo y su velocidad
+C 0x9DB5 lo que avanza en Y
+C 0x9DB8 dieciseis pasos
+C 0x9DBC lo que avanza en Y
+C 0x9DBF lo que avanza en Z
+C 0x9DC2 por 16
+C 0x9DC6 lo que avanza en Z
+C 0x9DC9 lo que avanza en X
+C 0x9DCC por 16
+C 0x9DD0 lo que avanza en X
+L 0x9DDC avanza_una_nave Con su rumbo y su velocidad
+C 0x9DDD hacia donde apunta cada nave; la primera, la tuya
+C 0x9DE0 la de esa nave
+C 0x9DE1 hacia donde apunta cada nave; la primera, la tuya
+C 0x9DE2 giro, para mirar el seno
+C 0x9DE5 a cero
+C 0x9DE7 giro, para mirar el seno
+C 0x9DEA cabeceo, para mirar el seno
+C 0x9DED el cabeceo de cada nave
+C 0x9DF0 la de esa nave
+C 0x9DF1 el cabeceo de cada nave
+C 0x9DF2 cabeceo, para mirar el seno
+C 0x9DF5 la velocidad de cada nave
+C 0x9DF8 la de esa nave
+C 0x9DF9 la velocidad de cada nave
+C 0x9DFA velocidad, para el calculo
+L 0x9E01 suma_lo_que_avanza
+C 0x9E01 lo que avanza en X
+C 0x9E04 para apuntar
+C 0x9E07 X de cada nave
+C 0x9E0D lo que avanza en Y
+C 0x9E10 para apuntar
+C 0x9E13 Y de cada nave
+C 0x9E19 lo que avanza en Z
+C 0x9E1C para apuntar
+C 0x9E1F Z de cada nave
+L 0x9E25 suma_en_un_eje
+C 0x9E28 donde estaba
+C 0x9E2A para apuntar
+C 0x9E30 para apuntar
+C 0x9E34 A, en DE
+C 0x9E38 y lo que avanza
+C 0x9E3A para apuntar
+L 0x9E44 cambia_su_velocidad
+C 0x9E47 para apuntar
+L 0x9E4D sin_pasarse_de_lo_que_acelera
+C 0x9E4D lo que acelera cada uno
+C 0x9E50 la de esa nave
+C 0x9E51 lo que puede acelerar
+C 0x9E53 la velocidad de cada nave
+C 0x9E56 la de esa nave
+C 0x9E57 a cuanto va
+C 0x9E58 para apuntar
+C 0x9E5F cambia de signo
+L 0x9E67 ni_de_su_maximo
+C 0x9E68 la velocidad maxima de cada nave
+C 0x9E6B la de esa nave
+C 0x9E6C la velocidad maxima de cada nave
+L 0x9E71 frena
+C 0x9E71 cuanto tiene que frenar
+C 0x9E73 puede de una vez
+L 0x9E78 gira_hacia_alli
+C 0x9E79 lo que gira cada uno
+C 0x9E7C la de esa nave
+C 0x9E7D lo que gira cada uno
+C 0x9E7F para apuntar
+C 0x9E82 hacia donde apunta cada nave; la primera, la tuya
+C 0x9E85 la de esa nave
+C 0x9E86 hacia donde apunta cada nave; la primera, la tuya
+C 0x9E90 para apuntar
+C 0x9E94 el cabeceo de cada nave
+C 0x9E97 la de esa nave
+C 0x9E98 el cabeceo de cada nave
+L 0x9EA1 sin_pasarse_de_lo_que_gira
+C 0x9EA2 a que lado queda mas cerca
+C 0x9EA4 cambia de signo
+C 0x9EA7 ¿negativo?
+C 0x9EAD cambia de signo
+L 0x9EB5 por_el_otro_lado
+C 0x9EBA gira lo que puede
+L 0x9EBD decide
+C 0x9EBD Dos numeros, en B y C
+C 0x9EC1 una de cada ochenta y cinco veces, porque si
+C 0x9EC6 que escudo del enemigo te da la cara
+C 0x9EC9 la de esa nave
+C 0x9ECA que escudo del enemigo te da la cara
+C 0x9ECF por que lado tuyo esta cada uno: 0 delante, 1, 2 detras, 3
+C 0x9ED2 la de ese enemigo
+C 0x9ED3 por que lado tuyo esta cada uno: 0 delante, 1, 2 detras, 3
+C 0x9ED8 la distancia a cada nave
+C 0x9EDB la de esa nave
+C 0x9EDC la de esa nave
+C 0x9EDD la distancia a cada nave
+C 0x9EDE muy cerca
+C 0x9EE3 o muy lejos
+C 0x9EE8 Dos numeros, en B y C
+C 0x9EEC te tiene de cara: frena y dispara
+B 0x9EF2 ===== LAS CUENTAS =====
+L 0x9EF2 de_rumbo_y_velocidad_a_X_Y_Z
+C 0x9EF2 giro, para mirar el seno
+C 0x9EF6 la tabla de cosenos
+C 0x9EF9 la de ese angulo
+C 0x9EFA la tabla de cosenos
+C 0x9EFB con signo
+C 0x9EFE el coseno del giro
+C 0x9F03 cabeceo, para mirar el seno
+C 0x9F07 la tabla de cosenos
+C 0x9F0A la de ese angulo
+C 0x9F0B la tabla de cosenos
+C 0x9F0C A, en DE
+C 0x9F10 velocidad, para el calculo
+C 0x9F13 lo que avanza a lo ancho
+C 0x9F16 lo que avanza en X
+C 0x9F19 la tabla de senos
+C 0x9F1C giro, para mirar el seno
+C 0x9F21 la tabla de senos
+C 0x9F22 A, en DE
+C 0x9F26 y a lo largo
+C 0x9F29 lo que avanza en Y
+C 0x9F2C cabeceo, para mirar el seno
+C 0x9F30 la tabla de senos
+C 0x9F33 la de ese angulo
+C 0x9F34 la tabla de senos
+C 0x9F35 A, en DE
+C 0x9F38 velocidad, para el calculo
+C 0x9F3C DE por B, con signo
+C 0x9F3F HL por 8
+C 0x9F4B lo que avanza en Z
+L 0x9F4F por_la_velocidad
+C 0x9F51 DE por B, con signo
+C 0x9F54 la velocidad por el coseno
+L 0x9F57 entre_dieciseis
+C 0x9F57 HL entre 16
+C 0x9F69 y por el rumbo
+L 0x9F6C por_la_de_antes
+C 0x9F6D la velocidad por el coseno
+L 0x9F72 distancia Raiz de los tres cuadrados
+C 0x9F72 un lado, para la hipotenusa
+C 0x9F75 cabe en un byte?
+C 0x9F76 Entre cuatro, y luego por cuatro
+C 0x9F78 el otro lado
+C 0x9F7C Entre cuatro, y luego por cuatro
+C 0x9F7E y el tercero
+C 0x9F82 Entre cuatro, y luego por cuatro
+C 0x9F84 y el tercero
+C 0x9F87 el tercer lado, en un byte
+C 0x9F8A el otro lado
+C 0x9F8D el segundo lado, en un byte
+C 0x9F90 un lado, para la hipotenusa
+C 0x9F93 el primer lado, en un byte
+C 0x9F96 y saca la raiz
+L 0x9F9B es_grande Entre cuatro, y luego por cuatro
+C 0x9F9B un lado, para la hipotenusa
+C 0x9F9E HL entre 4
+C 0x9FA6 para apuntar
+C 0x9FA9 el otro lado
+C 0x9FAC HL entre 4
+C 0x9FB4 para apuntar
+C 0x9FB7 y el tercero
+C 0x9FBA HL entre 4
+C 0x9FC2 ¿es cero?
+C 0x9FC5 Solo el byte de arriba
+C 0x9FC8 el tercer lado, en un byte
+C 0x9FCB para apuntar
+C 0x9FCE ¿es cero?
+C 0x9FD1 Solo el byte de arriba
+C 0x9FD4 el segundo lado, en un byte
+C 0x9FD7 para apuntar
+C 0x9FDA ¿es cero?
+C 0x9FDD Solo el byte de arriba
+C 0x9FE0 el primer lado, en un byte
+C 0x9FE3 y saca la raiz
+C 0x9FE7 HL por 4
+L 0x9FF0 es_muy_grande Solo el byte de arriba
+C 0x9FF0 un lado, para la hipotenusa
+C 0x9FF5 el primer lado, en un byte
+C 0x9FF8 el otro lado
+C 0x9FFC el segundo lado, en un byte
+C 0x9FFF y el tercero
+C 0xA003 el tercer lado, en un byte
+C 0xA006 y saca la raiz
+L 0xA00E suma_los_cuadrados
+C 0xA00E el primer lado, en un byte
+C 0xA015 DE por B, en HL
+C 0xA018 HL entre 4
+C 0xA021 el segundo lado, en un byte
+C 0xA028 DE por B, en HL
+C 0xA02B HL entre 4
+C 0xA036 el tercer lado, en un byte
+C 0xA03D DE por B, en HL
+C 0xA040 HL entre 4
+C 0xA04A Probando: la media entre el numero y lo que sale de dividir
+C 0xA04D DE por 2
+L 0xA052 direccion_y_distancia
+C 0xA052 en positivo
+C 0xA055 con la tabla de tangentes
+C 0xA058 segun el cuadrante
+C 0xA05B el angulo que sale
+C 0xA05E el angulo a lo ancho
+C 0xA061 la diferencia a lo ancho
+C 0xA064 la diferencia en X
+C 0xA067 un lado, para la hipotenusa
+C 0xA06A la diferencia a lo alto
+C 0xA06D la diferencia en Y
+C 0xA070 el otro lado
+C 0xA073 Z del que mira
+C 0xA076 Y del que mira
+C 0xA079 Z del mirado
+C 0xA07C Y del mirado
+C 0xA082 y el tercero
+C 0xA085 Raiz de los tres cuadrados
+C 0xA088 X del mirado
+C 0xA08E X del que mira; en el titulo, el grosor de la letra
+C 0xA092 en positivo
+C 0xA095 con la tabla de tangentes
+C 0xA098 segun el cuadrante
+C 0xA09B el angulo que sale
+C 0xA09E un cuarto de vuelta
+C 0xA0A0 ¿negativo?
+L 0xA0A6 apunta_la_altura
+C 0xA0A8 el angulo a lo alto
+C 0xA0AB la diferencia a lo alto
+C 0xA0AE la diferencia en Z
+L 0xA0B2 diferencias_y_cuadrante
+C 0xA0B2 X del mirado
+C 0xA0B5 X del que mira; en el titulo, el grosor de la letra
+C 0xA0B9 sin acarreo, para restar
+C 0xA0BA donde esta menos donde estas
+C 0xA0BD ¿128?
+L 0xA0C5 al_reves
+C 0xA0C7 HL
+L 0xA0CA y_la_otra
+C 0xA0CA la diferencia a lo ancho
+C 0xA0CD Y del mirado
+C 0xA0D0 Y del que mira
+C 0xA0D4 sin acarreo, para restar
+C 0xA0D8 ¿128?
+C 0xA0E1 HL
+L 0xA0E4 apunta_el_cuadrante
+C 0xA0E4 la diferencia a lo alto
+C 0xA0E8 los cuadrantes, en orden de giro
+L 0xA0F1 tal_cual
+L 0xA0F2 apuntalo
+C 0xA0F2 en que cuadrante cae
+L 0xA0F6 angulo_del_primer_cuarto
+C 0xA0F6 la diferencia a lo ancho
+C 0xA0FA ¿es cero?
+C 0xA0FC los dos iguales: 45 grados... o casi
+L 0xA102 un_cuarto_justo
+C 0xA104 el angulo que sale
+L 0xA108 divide_y_busca
+C 0xA108 la diferencia a lo alto
+C 0xA116 mas de lo que llega la tabla
+C 0xA11E la tabla de tangentes
+L 0xA121 otro_grado
+C 0xA123 el cociente, contra la tabla
+L 0xA12C ese_es
+C 0xA12D el angulo que sale
+L 0xA131 el_siguiente
+L 0xA136 angulo_de_la_vuelta_entera
+C 0xA136 en que cuadrante cae
+C 0xA139 ¿el primero?
+C 0xA13F el angulo que sale
+C 0xA142 cambia de signo
+C 0xA144 media vuelta menos eso
+C 0xA146 el angulo que sale
+L 0xA14A tercer_cuarto
+C 0xA14E el angulo que sale
+C 0xA151 media vuelta mas
+C 0xA153 el angulo que sale
+L 0xA157 cuarto_cuarto
+C 0xA157 el angulo que sale
+C 0xA15A por el otro lado
+C 0xA15C el angulo que sale
+L 0xA160 extiende_el_signo A, en DE
+C 0xA161 ¿negativo?
+L 0xA168 negativo
+L 0xA16B divide_24_entre_16
+L 0xA170 otro_bit
+C 0xA173 baja el siguiente
+C 0xA175 sin acarreo, para restar
+C 0xA176 cabe?
+L 0xA17B no_cabe
+L 0xA182 raiz_cuadrada Probando: la media entre el numero y lo que sale de dividir
+C 0xA182 la raiz de cero
+L 0xA18E empieza_por_la_mitad
+C 0xA190 para empezar, la mitad
+C 0xA197 para apuntar
+L 0xA19C otra_prueba
+C 0xA1A1 el numero entre la prueba
+C 0xA1A7 sin acarreo, para restar
+C 0xA1AA HL entre 2
+L 0xA1B9 compara_con_la_de_antes
+C 0xA1B9 para apuntar
+C 0xA1BC para apuntar
+L 0xA1C5 otra_vuelta
+C 0xA1C5 para apuntar
+C 0xA1CA sin acarreo, para restar
+C 0xA1CE la prueba nueva
+L 0xA1D4 multiplica_16_por_16
+L 0xA1DC otro_bit_2
+C 0xA1DC entre 2
+C 0xA1DE entre 2
+C 0xA1E1 suma, si toca
+L 0xA1E2 el_doble
+C 0xA1E3 por 2
+L 0xA1E8 quita_los_signos
+C 0xA1EA el signo del resultado
+C 0xA1EE ¿128?
+C 0xA1F3 HL
+C 0xA1F7 FFh: si
+C 0xA1F9 el signo del resultado
+L 0xA1FC y_el_segundo
+C 0xA1FD ¿negativo?
+C 0xA203 HL
+C 0xA206 el signo del resultado
+C 0xA209 cambia de signo
+C 0xA20B el signo del resultado
+L 0xA212 ya_era_positivo
+L 0xA213 sin_signos
+L 0xA214 pon_el_signo
+C 0xA214 el signo del resultado
+C 0xA217 ¿negativo?
+C 0xA21A HL
+L 0xA21E multiplica_con_signo
+L 0xA226 divide_32_entre_16
+L 0xA22E otro_bit_3
+C 0xA22E 32 bits hacia la izquierda
+C 0xA23A la siguiente
+L 0xA23D baja_otro
+C 0xA23D por 2
+L 0xA24A mira_si_cabe
+C 0xA24A sin acarreo, para restar
+L 0xA252 si_cabe
+L 0xA253 uno_menos
+B 0xA319 ===== LA PARTIDA =====
+L 0xA319 prepara_la_partida
+C 0xA31B la velocidad maxima de cada nave
+C 0xA31E el azar empieza siempre igual
+C 0xA321 el azar
+C 0xA324 el azar
+C 0xA327 Con un cuarto de vuelta, las otras tres
+C 0xA334 la interrupcion
+C 0xA342 Seno y coseno de cada punto, visto desde el centro
+C 0xA351 C columnas de ancho, D filas
+C 0xA354 espera a F1...F5: la dificultad
+C 0xA35F y al hangar
+L 0xA362 vuelta_de_la_partida
+C 0xA362 otro gancho vacio
+C 0xA371 Diez rayas
+C 0xA374 el motor
+C 0xA376 A, de 0 a 13
+C 0xA379 Solo cuando giras
+C 0xA37C las que pasan
+C 0xA37F F1, F2 y F3
+C 0xA382 el combate
+C 0xA385 las bombas
+C 0xA388 los pilotos de los escudos
+C 0xA38B y los demas
+C 0xA38E el salto
+C 0xA391 volver a la base
+C 0xA394 las averias
+C 0xA397 repartir la energia
+C 0xA39A Y cuenta, para la puntuacion
+L 0xA3A0 valores_de_salida
+C 0xA3A2 de que disparo tuyo toca ocuparse
+C 0xA3A5 cuenta vueltas, para ver si el rayo se calienta
+C 0xA3A8 cinco torpedos y medio de nada
+C 0xA3AA los torpedos que quedan; FFh, ninguno
+C 0xA3AD si va por el aire cada disparo tuyo
+C 0xA3B2 cuando se vuelve a leer el teclado
+C 0xA3B5 para montar un dibujo que no cae en su sitio
+C 0xA3B8 donde se montan
+C 0xA3BB lo que aceleras
+C 0xA3BE Diez rayas
+C 0xA3C1 averia de cada escudo: lo que falta para arreglarlo
+L 0xA3C8 todo_averiado Hasta que pases por el hangar
+C 0xA3C8 averia de cada escudo: lo que falta para arreglarlo
+C 0xA3CB Hasta que pases por el hangar
+L 0xA3D0 quita_otro_sprite
+C 0xA3D2 el de HL
+C 0xA3DA el de HL
+C 0xA3DD tres bombas
+C 0xA3DF las bombas que quedan
+C 0xA3E2 donde esta cada punto del radar, a lo ancho
+C 0xA3F4 la linea de cada estrella del fondo
+C 0xA3F7 la columna de cada estrella del fondo
+L 0xA3FD reparte_las_estrellas
+C 0xA400 la linea de cada estrella del fondo
+C 0xA407 energia
+C 0xA409 la energia de los cuatro escudos
+L 0xA40E llena_otra_bateria
+C 0xA40E la energia de los cuatro escudos
+L 0xA417 reloj_a_cero
+C 0xA417 "00"
+C 0xA41A el reloj: seis cifras
+C 0xA41D el reloj: seis cifras
+C 0xA420 el reloj: seis cifras
+C 0xA426 el tiempo de la mision, en vueltas del juego
+C 0xA429 cuatro veces la dificultad
+C 0xA42D los combates que quedan
+C 0xA430 tres veces la dificultad
+C 0xA434 cuantas naves, en total
+C 0xA436 las naves enemigas que quedan
+C 0xA439 a cero
+C 0xA43B los combates ganados
+B 0xA43F ===== LA INTERRUPCION =====
+L 0xA43F interrupcion Reloj, teclado, sonido y sprites
+C 0xA43F no vuelve a la BIOS
+C 0xA443 gancho vacio: en C035h solo hay un RET
+C 0xA446 FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+C 0xA449 ¿se esta pintando?
+C 0xA44D cuando se vuelve a leer el teclado
+C 0xA451 cuando se vuelve a leer el teclado
+C 0xA454 Pausa, hasta que se toque la fila del espacio
+C 0xA457 el teclado, cada diez cuadros
+C 0xA459 cuando se vuelve a leer el teclado
+C 0xA45C el teclado, fila 0
+L 0xA461 lee_otra_fila
+C 0xA462 una fila del teclado
+C 0xA46D cuando se vuelve a leer el teclado
+C 0xA475 el teclado, fila 0
+L 0xA47E busca_la_cifra
+C 0xA47E entre 2
+C 0xA482 la escala de los radares, de 0 a 9
+L 0xA485 la_cifra_siguiente
+L 0xA48A el_ocho_y_el_nueve
+C 0xA48A el teclado, fila 1
+C 0xA48E entre 2
+C 0xA494 la escala de los radares, de 0 a 9
+L 0xA497 mira_el_nueve
+C 0xA497 entre 2
+C 0xA49D la escala de los radares, de 0 a 9
+L 0xA4A0 mira_F3
+C 0xA4A2 el teclado, fila 6
+C 0xA4AC que tecla de funcion ha pulsado, de 1 a 5
+L 0xA4AF mira_F2
+C 0xA4B5 que tecla de funcion ha pulsado, de 1 a 5
+L 0xA4B8 mira_F1
+C 0xA4BE que tecla de funcion ha pulsado, de 1 a 5
+L 0xA4C1 mira_F4
+C 0xA4C1 el teclado, fila 7
+C 0xA4C5 entre 2
+C 0xA4CB que tecla de funcion ha pulsado, de 1 a 5
+L 0xA4CE mira_F5
+C 0xA4CE entre 2
+C 0xA4D0 Pausa, hasta que se toque la fila del espacio
+C 0xA4D4 que tecla de funcion ha pulsado, de 1 a 5
+L 0xA4D7 mira_STOP Pausa, hasta que se toque la fila del espacio
+C 0xA4D7 el teclado, fila 7
+C 0xA4DC Empieza de nuevo
+C 0xA4DE FFh: si
+C 0xA4E0 FFh, en pausa
+L 0xA4E3 en_pausa
+C 0xA4E3 la fila 8 del teclado
+C 0xA4ED a cero
+C 0xA4EF FFh, en pausa
+L 0xA4F4 mira_DEL Empieza de nuevo
+C 0xA4F4 el teclado, fila 8
+C 0xA4FC silencio
+C 0xA4FE A, de 0 a 13
+L 0xA504 sprites_y_sonido
+C 0xA508 par o impar: que sprites van delante
+C 0xA50C un cuadro, en un orden, y el siguiente en el otro: asi caben mas de cuatro por linea
+C 0xA511 par o impar: que sprites van delante
+C 0xA516 32 bytes
+C 0xA519 los sprites
+C 0xA51C Para la interrupcion
+L 0xA521 al_reves_2
+C 0xA524 los sprites
+C 0xA527 Para la interrupcion
+C 0xA530 los sprites
+C 0xA533 Para la interrupcion
+L 0xA536 fin_de_la_interrupcion
+C 0xA536 gancho vacio: en C039h solo hay un RET
+C 0xA541 lo guarda en los de repuesto
+B 0xA549 ===== EL SALTO Y EL HANGAR =====
+L 0xA549 mira_si_salta F5
+C 0xA54B 1 rayo, 2 bomba, 3 torpedo, 4 salto
+C 0xA550 averia del salto
+C 0xA553 ¿averiado?
+C 0xA554 el salto, averiado
+L 0xA555 salta
+C 0xA555 gancho vacio: en C041h solo hay un RET
+C 0xA558 cuatro veces la dificultad
+C 0xA55B averia del salto
+C 0xA55E enemigos y disparos fuera
+C 0xA564 Uno o dos, al azar
+C 0xA567 segun la escala
+C 0xA56A FFh: si
+C 0xA56C FFh, a punto de saltar
+C 0xA56F De cuatro en cuatro, y el resto
+C 0xA574 que blanco se sigue: 1, 2 o el mas cercano
+L 0xA578 limpia_el_espacio
+C 0xA578 negra otra vez
+C 0xA57B FFh, a punto de saltar
+C 0xA57E ¿para saltar?
+C 0xA581 FFh, borrar
+C 0xA584 De arriba, y de lado
+L 0xA58A sin_disparos
+C 0xA58D los disparos del enemigo: en el aire
+C 0xA590 los disparos del enemigo: en el aire
+C 0xA593 lo que queda del destello de cada impacto
+L 0xA598 otro_disparo_fuera
+C 0xA599 torpedos y rayos
+C 0xA5A0 las nueve
+C 0xA5A3 los que haya escritos
+C 0xA5AE cuenta vueltas, para ver si el rayo se calienta
+C 0xA5B1 cuantos rayos seguidos
+C 0xA5B7 ocho lineas: un caracter
+C 0xA5BC BC bytes, con A
+L 0xA5C0 efecto_del_salto
+C 0xA5C3 a cero
+C 0xA5C5 lo que giras
+C 0xA5C8 lo que subes o bajas el morro
+C 0xA5CB tu velocidad
+L 0xA5D0 acelera
+C 0xA5D3 estrellas a toda velocidad
+C 0xA5D6 tu velocidad
+C 0xA5DA tu velocidad
+C 0xA5E4 cuantas estrellas se mueven
+C 0xA5E8 fogonazo
+C 0xA5EA E: el fogonazo
+C 0xA5ED destruido, o el salto
+C 0xA5EF A, de 0 a 13
+L 0xA5F4 espera
+L 0xA5F6 espera_mas
+C 0xA5FC negra otra vez
+C 0xA607 Solo cuando giras
+L 0xA60E frena_2
+L 0xA610 otra_marcha_menos
+C 0xA610 tu velocidad
+C 0xA61D tu velocidad
+C 0xA621 lo que aceleras
+C 0xA624 Diez rayas
+L 0xA628 estrellas_de_dentro_a_fuera
+C 0xA62B cuantas estrellas se mueven
+C 0xA62F la columna de cada estrella del fondo
+C 0xA633 la linea de cada estrella del fondo
+L 0xA638 otra_estrella
+C 0xA639 con 1, si
+C 0xA63C se ve?
+C 0xA647 cuantas estrellas se mueven
+C 0xA64C cuantas estrellas se mueven
+L 0xA651 mueve_las_estrellas_B_veces
+C 0xA652 cuantas estrellas se mueven
+C 0xA65D el motor
+C 0xA65F A, de 0 a 13
+C 0xA662 Y cuenta, para la puntuacion
+L 0xA666 pasala_al_espacio
+C 0xA66A la Y de cada estrella en el espacio
+C 0xA66D cuantas estrellas se mueven
+C 0xA673 la Y de cada estrella en el espacio
+C 0xA674 la X de cada estrella en el espacio
+C 0xA677 la de esa estrella
+C 0xA678 la de esa estrella
+C 0xA67E la X de cada estrella en el espacio
+C 0xA681 cuantas estrellas se mueven
+L 0xA686 apaga_la_ventana
+C 0xA686 a cero
+C 0xA688 lo que queda del fogonazo
+C 0xA68E ocho lineas: un caracter
+C 0xA693 BC bytes, con A
+C 0xA699 ocho lineas: un caracter
+C 0xA69C BC bytes, con A
+C 0xA69F FFh: si
+C 0xA6A1 FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+L 0xA6AC otra_casilla_2
+C 0xA6AC el caracter que iba ahi
+C 0xA6B3 ¿es cero?
+C 0xA6BB a cero
+C 0xA6BD FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+L 0xA6C1 pinta_en_los_dos_radares De arriba, y de lado
+C 0xA6C1 averia del radar
+C 0xA6C4 ¿averiado?
+C 0xA6C7 las letras de la BIOS
+C 0xA6CE de donde salen los dibujos
+C 0xA6D1 donde esta cada punto del radar, a lo ancho
+C 0xA6D4 la de ese punto
+C 0xA6D5 donde esta cada punto del radar, a lo ancho
+C 0xA6D6 fuera del radar
+L 0xA6DC en_el_primero
+C 0xA6DC cambia de signo
+C 0xA6DE donde empieza el radar
+C 0xA6E1 donde esta cada punto del radar, a lo largo
+C 0xA6E4 la de ese punto
+C 0xA6E5 donde esta cada punto del radar, a lo largo
+C 0xA6E6 cambia de signo
+C 0xA6EE B, columna; C, linea; sin sprites
+C 0xA6F5 donde esta cada punto del radar, a lo alto
+C 0xA6F8 la de ese punto
+C 0xA6F9 donde esta cada punto del radar, a lo alto
+C 0xA6FA cambia de signo
+C 0xA6FF el segundo radar, 64 puntos a la derecha
+C 0xA706 B, columna; C, linea; sin sprites
+B 0xA70B ===== LOS PILOTOS =====
+L 0xA70B pilotos_de_los_escudos
+C 0xA70E si hay alguien por cada lado
+C 0xA712 si hay alguien por cada lado
+L 0xA719 mira_por_donde_vienen
+C 0xA719 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xA71C la de esa nave
+C 0xA71D si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xA721 por que lado tuyo esta cada uno: 0 delante, 1, 2 detras, 3
+C 0xA724 la de ese enemigo
+C 0xA725 por que lado tuyo esta cada uno: 0 delante, 1, 2 detras, 3
+C 0xA729 si hay alguien por cada lado
+C 0xA72C la de ese lado
+C 0xA72D FFh: si
+C 0xA72F si hay alguien por cada lado
+L 0xA730 el_otro
+L 0xA736 otro_piloto
+C 0xA736 averia de cada escudo: lo que falta para arreglarlo
+C 0xA73A la energia de los cuatro escudos
+C 0xA73E si acaban de dar en cada escudo
+C 0xA741 la de ese escudo
+C 0xA742 si acaban de dar en cada escudo
+C 0xA746 a cero
+C 0xA748 si acaban de dar en cada escudo
+C 0xA749 le acaban de dar: rojo
+L 0xA74D segun_como_este
+C 0xA74D segun averia y energia
+C 0xA750 esta bien
+C 0xA75A si hay alguien por cada lado
+C 0xA75D la de ese lado
+C 0xA75E si hay alguien por cada lado
+C 0xA764 hay un enemigo por ese lado: amarillo
+L 0xA766 ponlo_2
+C 0xA766 para no pintar de mas
+L 0xA776 color_de_un_aparato
+C 0xA77C averiado
+L 0xA77F tiene_energia
+C 0xA785 sin energia
+L 0xA788 esta_bien
+L 0xA78B solo_si_cambia
+C 0xA78C el color de cada piloto
+C 0xA78F la de ese aparato
+C 0xA790 el color de cada piloto
+C 0xA794 el color de cada piloto
+C 0xA796 A, el color
+L 0xA79B los_demas_pilotos
+C 0xA79E la energia del rayo
+C 0xA7A2 averia del rayo
+L 0xA7A6 otro_aparato
+C 0xA7A6 segun averia y energia
+C 0xA7A9 para no pintar de mas
+C 0xA7B8 a cero
+C 0xA7BA para pintar los dos lados
+C 0xA7BD los torpedos que quedan; FFh, ninguno
+C 0xA7C0 el color de los torpedos y de las bombas
+C 0xA7CB FFh: si
+C 0xA7CD para pintar los dos lados
+C 0xA7D0 las bombas que quedan
+C 0xA7D6 la energia del motor
+C 0xA7D9 tu velocidad
+C 0xA7DF sin acarreo, para restar
+C 0xA7E6 Se para
+C 0xA7EA la energia del motor
+C 0xA7ED la bateria del motor
+C 0xA7EF lo que le queda
+C 0xA7F2 averia del radar
+C 0xA7F5 ¿averiado?
+L 0xA7FC radar_bien
+L 0xA7FE color_del_radar
+C 0xA801 ocho lineas: un caracter
+C 0xA804 BC bytes, con A
+L 0xA807 pinta_el_centro_del_radar
+C 0xA807 a cero
+C 0xA809 FFh, borrar
+C 0xA80C las letras de la BIOS
+C 0xA813 de donde salen los dibujos
+C 0xA81D B, columna; C, linea; sin sprites
+C 0xA827 B, columna; C, linea; sin sprites
+L 0xA82B sin_combustible Se para
+C 0xA82F tu velocidad
+C 0xA832 lo que giras
+C 0xA835 lo que subes o bajas el morro
+C 0xA838 Diez rayas
+L 0xA83F cuantos_quedan
+C 0xA842 cuantos
+C 0xA849 verde
+L 0xA84D averiado
+L 0xA84F solo_si_cambia_2
+C 0xA852 ya estaba asi
+C 0xA858 para pintar los dos lados
+L 0xA85E otro_torpedo_pintado
+C 0xA860 D, cual
+L 0xA86B otra_bomba_pintada
+C 0xA870 D, cual
+L 0xA878 donde_cae_en_el_radar
+C 0xA879 la escala de los radares, de 0 a 9
+C 0xA87F dos bytes por escala
+C 0xA88A la distancia a cada nave
+C 0xA88D la de esa nave
+C 0xA88E la de esa nave
+C 0xA88F la distancia a cada nave
+C 0xA894 la distancia, en la escala del radar
+C 0xA897 fuera
+C 0xA89E a cuanto equivale el radar
+C 0xA8A3 velocidad, para el calculo
+C 0xA8A8 por donde se ve cada cosa, a lo ancho
+C 0xA8AB la de esa nave o ese disparo
+C 0xA8AC por donde se ve cada cosa, a lo ancho
+C 0xA8AD giro, para mirar el seno
+C 0xA8B0 por donde se ve cada cosa, a lo alto
+C 0xA8B3 la de esa nave o ese disparo
+C 0xA8B4 por donde se ve cada cosa, a lo alto
+C 0xA8B5 cabeceo, para mirar el seno
+C 0xA8BB lo que avanza en X
+C 0xA8C6 donde esta cada punto del radar, a lo ancho
+C 0xA8C9 la de ese punto
+C 0xA8CA donde esta cada punto del radar, a lo ancho
+C 0xA8CB lo que avanza en Y
+C 0xA8D5 donde esta cada punto del radar, a lo largo
+C 0xA8D8 la de ese punto
+C 0xA8D9 donde esta cada punto del radar, a lo largo
+C 0xA8DA lo que avanza en Z
+C 0xA8E4 donde esta cada punto del radar, a lo alto
+C 0xA8E7 la de ese punto
+C 0xA8E8 donde esta cada punto del radar, a lo alto
+L 0xA8EA a_puntos_del_radar
+C 0xA8EF 256 veces la unidad
+C 0xA8F0 a cuanto equivale el radar
+C 0xA8F4 DE por B, con signo
+C 0xA8F7 124
+C 0xA8F9 sin perder el signo
+C 0xA8FF el centro
+C 0xA903 ¿es cero?
+C 0xA905 por debajo de cero
+C 0xA90A 45 puntos de lado
+L 0xA910 fuera
+L 0xA914 fuera_del_radar
+L 0xA915 fuera_del_radar_2
+C 0xA917 donde esta cada punto del radar, a lo ancho
+C 0xA91A la de ese punto
+C 0xA91B donde esta cada punto del radar, a lo ancho
+B 0xA931 ===== DIBUJAR EN CUALQUIER PUNTO =====
+L 0xA931 pinta_un_dibujo_ahi B, columna; C, linea; sin sprites
+C 0xA932 por el centro
+C 0xA93A DE por 8
+C 0xA946 de donde salen los dibujos
+C 0xA94C donde se montan
+L 0xA950 copia_otra_linea
+C 0xA954 un byte de mas, para lo que se sale
+C 0xA960 entre 2
+C 0xA964 entre 2
+C 0xA968 entre 2
+C 0xA96C entre 32
+C 0xA976 ¿es cero?
+C 0xA97D donde se montan
+L 0xA980 corre_otra_linea
+C 0xA982 esta vacia?
+C 0xA986 pues a la otra
+L 0xA989 con_algo
+L 0xA98E corre_otro_punto
+C 0xA98E los dieciseis, un punto a la derecha
+L 0xA99A la_linea_siguiente
+L 0xA99F a_la_pantalla
+C 0xA9A6 donde se montan
+L 0xA9AB otra_linea_2
+C 0xA9AF la mitad de la izquierda
+C 0xA9B5 la linea siguiente del dibujo
+C 0xA9B9 y ocho puntos mas alla
+C 0xA9BD y la de la derecha
+L 0xA9CA mezcla_con_lo_que_hay
+C 0xA9D1 lo que hay en la pantalla
+C 0xA9D7 FFh, borrar
+C 0xA9DA ¿borrar?
+C 0xA9E1 borra solo lo suyo
+L 0xA9E4 ponlo_3
+L 0xA9E6 escribelo
+C 0xA9E7 lo que queda
+L 0xA9EB desempaqueta_los_sprites
+C 0xA9EB mapa de los sprites
+C 0xA9EE los dibujos de los sprites
+C 0xA9F2 dibujos de los sprites
+L 0xA9F6 otro_trozo_2
+C 0xA9F6 cuantos ceros
+L 0xA9FC ceros
+C 0xA9FC un cero
+C 0xAA05 y cuantos bytes
+L 0xAA0B bytes
+C 0xAA0B el dibujo, tal cual
+C 0xAA15 quedan?
+L 0xAA1A ya_estan_2
+L 0xAA1B pon_una_nave Y si se sale de la ventana, recorta el dibujo
+C 0xAA1D para apuntar
+C 0xAA21 los dibujos de los sprites
+C 0xAA24 para apuntar
+C 0xAA28 A, en DE
+C 0xAA2F por los lados
+C 0xAA38 y por arriba y por abajo
+C 0xAA41 para apuntar
+C 0xAA47 para apuntar
+L 0xAA4C hay_que_recortar
+C 0xAA4C 32 bytes por dibujo
+L 0xAA59 manda_el_dibujo_recortado
+C 0xAA59 para apuntar
+C 0xAA5D 32 bytes por dibujo
+C 0xAA65 el dibujo que se recorta
+C 0xAA68 32 bytes
+C 0xAA6B a la pantalla
+C 0xAA6E para apuntar
+L 0xAA71 apunta_el_sprite_2
+C 0xAA71 cuatro bytes por sprite
+C 0xAA73 los sprites
+C 0xAA79 su linea
+C 0xAA7C su columna
+C 0xAA7E para apuntar
+C 0xAA81 por 4
+C 0xAA83 su dibujo
+C 0xAA87 y su color
+B 0xAA89 ===== LOS MANDOS =====
+L 0xAA89 lee_una_palanca A, 1: cursores o palanca 1. A, 2: palanca 2, o E, R, C y V
+L 0xAA9A la_segunda
+C 0xAAA1 el teclado, fila 3
+C 0xAAA4 la E
+L 0xAAA8 acelera_2
+L 0xAAAB mira_la_C
+C 0xAAAB el teclado, fila 3
+L 0xAAB2 frena_3
+L 0xAAB5 mira_R_y_V
+C 0xAAB5 el teclado, fila 4
+C 0xAAB8 la R
+C 0xAABC el teclado, fila 5
+C 0xAABF la V
+L 0xAAC4 mira_un_disparo 1 rayo, 2 bomba, 3 torpedo, 4 salto
+C 0xAACC el espacio
+C 0xAAD2 el teclado, fila 6
+C 0xAAD5 MAYUS
+L 0xAAD8 mira_la_bomba
+C 0xAAE0 el teclado, fila 7
+C 0xAAE3 BS
+L 0xAAE6 mira_el_torpedo
+C 0xAAEE el espacio
+C 0xAAF4 el teclado, fila 3
+C 0xAAF7 D o F
+L 0xAAFA mira_el_salto
+C 0xAAFE el teclado, fila 7
+C 0xAB01 F5
+L 0xAB04 elige_el_blanco F1, F2 y F3
+C 0xAB04 que tecla de funcion ha pulsado, de 1 a 5
+C 0xAB07 ¿ha pulsado?
+C 0xAB0C que blanco se sigue: 1, 2 o el mas cercano
+L 0xAB10 carga_los_sprites
+C 0xAB15 de 16 por 16
+C 0xAB23 los dibujos de los sprites
+C 0xAB2C a la pantalla
+C 0xAB32 los ultimos dibujos de los sprites
+C 0xAB38 a la pantalla
+L 0xAB3C recorta
+C 0xAB3D 32 bytes
+C 0xAB40 el dibujo que se recorta
+C 0xAB43 32 bytes
+C 0xAB45 para apuntar
+L 0xAB65 no_se_ve_nada
+C 0xAB68 el de HL
+C 0xAB6C no
+L 0xAB6F recorta_por_abajo
+C 0xAB75 cuantas lineas caben
+C 0xAB76 todas
+C 0xAB7E el dibujo que se recorta
+L 0xAB81 borra_otra_linea
+C 0xAB81 vacias
+C 0xAB86 el dibujo que se recorta
+L 0xAB89 y_la_otra_mitad
+C 0xAB89 el dibujo que se recorta
+L 0xAB90 recorta_por_la_derecha
+C 0xAB97 cuantas columnas caben
+C 0xAB9C cambia de signo
+L 0xABA3 otra_columna_fuera
+C 0xABA3 DE por 2
+L 0xABAA aplica_la_mascara
+C 0xABAC el dibujo que se recorta
+L 0xABAF otra_linea_3
+C 0xABAF el dibujo que se recorta
+C 0xABB1 el dibujo que se recorta
+L 0xABB8 y_la_otra_mitad_2
+C 0xABB8 la otra mitad del dibujo
+L 0xABBF se_ve_algo
+C 0xABC0 si
+L 0xABC3 no_se_ve_nada_2
+C 0xABC4 no
+L 0xABC7 recorta_por_la_izquierda
+C 0xABCA no se sale
+C 0xABCE cuantas columnas sobran
+L 0xABD6 otra_columna_fuera_2
+C 0xABD6 una fuera
+L 0xABDF recorta_por_arriba
+C 0xABEA el dibujo que se recorta
+C 0xABED a cero
+L 0xABEF borra_otra_linea_2
+C 0xABEF el dibujo que se recorta
+C 0xABF4 el dibujo que se recorta
+L 0xABF7 y_la_otra_mitad_3
+C 0xABF7 el dibujo que se recorta
+L 0xABFE reparte_la_energia F4: a todos por igual, y tarda
+C 0xABFE que tecla de funcion ha pulsado, de 1 a 5
+C 0xAC04 rayo, motor y cuatro escudos
+C 0xAC08 la energia de los cuatro escudos
+L 0xAC0B suma_otra
+C 0xAC0B la energia de los cuatro escudos
+C 0xAC11 entre 2
+C 0xAC15 entre 2
+C 0xAC1B por 2
+C 0xAC1E HL entre D, en IX
+C 0xAC27 la energia de los cuatro escudos
+L 0xAC2A reparte_otra
+C 0xAC2A la energia de los cuatro escudos
+C 0xAC30 el rayo y el salto, parados un rato
+C 0xAC32 averia del rayo
+C 0xAC35 averia del rayo
+C 0xAC36 averia del rayo
+C 0xAC39 averia del salto
+C 0xAC3C averia del salto
+C 0xAC3D averia del salto
+L 0xAC40 pinta_otra_bateria
+C 0xAC41 lo que le queda
+C 0xAC4A a cero
+C 0xAC4C que tecla de funcion ha pulsado, de 1 a 5
+L 0xAC50 mira_la_bomba_2
+C 0xAC52 1 rayo, 2 bomba, 3 torpedo, 4 salto
+C 0xAC57 las bombas que quedan
+C 0xAC5A ¿queda alguna?
+C 0xAC5C las bombas gastadas
+C 0xAC60 las bombas gastadas
+C 0xAC63 averia de las bombas
+C 0xAC66 ¿averiada?
+C 0xAC68 hasta la siguiente, un rato
+C 0xAC6A averia de las bombas
+C 0xAC6D A, de 0 a 13
+C 0xAC70 lo que queda del fogonazo
+C 0xAC75 E: el fogonazo
+C 0xAC78 las bombas que quedan
+C 0xAC7C las bombas que quedan
+C 0xAC83 D, cual
+C 0xAC86 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xAC89 ¿sigue vivo?
+C 0xAC8C la distancia a cada nave
+C 0xAC92 Cuanto mas cerca, mas
+C 0xAC98 B, cuanto le quita
+L 0xAC9B al_segundo_enemigo
+C 0xAC9B si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xAC9E ¿sigue vivo?
+C 0xACA3 la distancia a cada nave
+C 0xACA6 Cuanto mas cerca, mas
+L 0xACAE dano_de_la_bomba Cuanto mas cerca, mas
+C 0xACAE HL entre 2
+C 0xACB9 entre 4
+L 0xACC0 demasiado_lejos
+C 0xACC0 no
+L 0xACC3 elige_la_dificultad
+C 0xACC3 Dos numeros, en B y C
+C 0xACC6 que tecla de funcion ha pulsado, de 1 a 5
+C 0xACC9 ¿ha pulsado?
+C 0xACCC la dificultad, de 1 a 5
+C 0xACCF por dos
+C 0xACD0 dos veces la dificultad
+C 0xACD3 por cuatro
+C 0xACD4 cuatro veces la dificultad
+C 0xACD7 por ocho
+C 0xACD8 ocho veces la dificultad
+C 0xACDB dos veces la dificultad
+C 0xACDE la dificultad, de 1 a 5
+C 0xACE1 por tres
+C 0xACE2 tres veces la dificultad
+B 0xACE6 ===== MAS CUENTAS =====
+L 0xACE6 divide_16_entre_8
+C 0xACE6 lo bajo, aparte
+C 0xACEC dieciseis bits
+L 0xACF2 otro_bit_4
+C 0xACF2 por 2
+L 0xACF7 mira_si_cabe_2
+C 0xACFB sin acarreo, para restar
+L 0xAD03 uno_menos_2
+L 0xAD06 divide_con_signo
+C 0xAD08 el signo del resultado
+C 0xAD0C ¿128?
+C 0xAD10 HL
+C 0xAD13 FFh: si
+C 0xAD15 el signo del resultado
+L 0xAD18 y_el_divisor
+C 0xAD19 ¿128?
+C 0xAD1D cambia de signo
+C 0xAD20 el signo del resultado
+C 0xAD23 cambia de signo
+C 0xAD25 el signo del resultado
+L 0xAD28 ya_positivos
+C 0xAD28 HL entre D, en IX
+C 0xAD2B el signo del resultado
+C 0xAD2E ¿negativo?
+C 0xAD36 HL
+C 0xAD3E cambia de signo
+L 0xAD41 listo
+L 0xAD42 multiplica_por_8_bits
+L 0xAD45 otro_bit_5
+C 0xAD45 entre 2
+L 0xAD4A el_doble_2
+C 0xAD4C por 2
+L 0xAD50 multiplica_con_signo_2
+C 0xAD52 el signo del resultado
+C 0xAD56 ¿128?
+C 0xAD5C HL
+C 0xAD61 FFh: si
+C 0xAD63 el signo del resultado
+L 0xAD66 y_el_otro_factor
+C 0xAD67 ¿negativo?
+C 0xAD6B cambia de signo
+C 0xAD6E el signo del resultado
+C 0xAD71 cambia de signo
+C 0xAD73 el signo del resultado
+L 0xAD76 ya_positivos_2
+C 0xAD76 DE por B, en HL
+C 0xAD79 el signo del resultado
+C 0xAD7C ¿negativo?
+C 0xAD80 HL
+L 0xAD83 listo_2
+L 0xAD84 cambia_de_signo HL
+C 0xAD85 todo del reves
+C 0xAD8B y uno mas
+L 0xAD93 azar Dos numeros, en B y C
+C 0xAD96 el azar
+C 0xAD9A el azar
+C 0xAD9D por 128
+L 0xAD9F por_dos_otra_vez
+C 0xAD9F DE y HL, 32 bits
+C 0xADA4 menos tres veces el
+L 0xADA6 restalo
+C 0xADAB el azar
+C 0xADAF el azar
+L 0xADB8 por_dos DE y HL, 32 bits
+C 0xADB8 por 2
+L 0xADBE resta_el_de_antes
+C 0xADBF el azar
+C 0xADC3 sin acarreo, para restar
+C 0xADC7 el azar
+L 0xADD0 por_treinta_y_dos
+C 0xADD0 DE por 32
+C 0xADD2 DE por 32
+L 0xADE5 extiende_el_signo_2 A, en D
+C 0xADE5 ¿negativo?
+L 0xADED negativo_2
+L 0xADEF listo_3
+L 0xADF1 no_lo_llama_nadie_3
+C 0xADF1 HL entre 16
+B 0xAE02 ===== LAS ESTRELLAS =====
+L 0xAE02 coloca_las_estrellas
+C 0xAE05 donde esta pintada cada estrella
+L 0xAE0A fuera_de_la_vista
+C 0xAE0A donde esta pintada cada estrella
+C 0xAE14 la X de cada estrella en el espacio
+C 0xAE18 la Y de cada estrella en el espacio
+L 0xAE1C otra_estrella_2
+C 0xAE1C para apuntar
+C 0xAE20 para apuntar
+L 0xAE3B prepara_las_tablas_de_la_ventana Seno y coseno de cada punto, visto desde el centro
+C 0xAE3B el centro
+C 0xAE3E X del que mira; en el titulo, el grosor de la letra
+C 0xAE45 Y del que mira
+C 0xAE49 el coseno de cada punto de la pantalla
+C 0xAE4D el seno de cada punto de la pantalla
+L 0xAE54 otra_fila_2
+C 0xAE54 Y del mirado
+L 0xAE5B otra_columna
+C 0xAE5B X del mirado
+C 0xAE65 en positivo
+C 0xAE68 con la tabla de tangentes
+C 0xAE6B segun el cuadrante
+C 0xAE72 el angulo que sale
+C 0xAE78 la tabla de cosenos
+C 0xAE7B la de ese angulo
+C 0xAE7C la tabla de cosenos
+C 0xAE82 la tabla de senos
+C 0xAE85 la de ese angulo
+C 0xAE86 la tabla de senos
+C 0xAE9E y la tabla de por 48
+C 0xAEA7 la tabla de por cuarenta y ocho
+L 0xAEAB otra_de_cuarenta_y_ocho
+C 0xAEAC la parte baja
+C 0xAEB0 y la alta
+L 0xAEBC donde_esta_la_estrella
+C 0xAEBD la linea de cada estrella
+C 0xAEC0 la de esa estrella
+C 0xAEC1 la de esa estrella
+C 0xAEC2 la linea de cada estrella
+C 0xAEC7 Y de la estrella
+C 0xAECB para apuntar
+C 0xAECE la linea, de dos en dos
+C 0xAED3 la tabla de por cuarenta y ocho
+C 0xAED6 la de esa linea
+C 0xAED7 la tabla de por cuarenta y ocho
+C 0xAEDF la distancia de cada estrella
+C 0xAEE2 la de esa estrella
+C 0xAEE3 la de esa estrella
+C 0xAEE4 la distancia de cada estrella
+C 0xAEE9 X de la estrella
+C 0xAEED para apuntar
+C 0xAEF0 la columna, entre cuatro
+C 0xAEF9 su sitio en las tablas
+L 0xAEFD mueve_una_estrella Se aleja del centro, tanto como corras, y gira contigo
+C 0xAEFE y su sitio en las tablas
+C 0xAF01 el coseno de cada punto de la pantalla
+C 0xAF07 tu velocidad
+C 0xAF0D tanto como corras
+C 0xAF10 lo que giras
+C 0xAF13 cambia de signo
+C 0xAF15 A, en D
+C 0xAF19 X de la estrella
+C 0xAF1D y lo que gires
+C 0xAF1F para apuntar
+C 0xAF22 X de la estrella
+C 0xAF27 ¿191?
+C 0xAF2F su sitio en las tablas
+C 0xAF33 el seno de cada punto de la pantalla
+C 0xAF36 la de ese punto
+C 0xAF37 el seno de cada punto de la pantalla
+C 0xAF39 tu velocidad
+C 0xAF3F DE por B, con signo
+C 0xAF42 lo que subes o bajas el morro
+C 0xAF45 A, en D
+C 0xAF49 Y de la estrella
+C 0xAF4F para apuntar
+C 0xAF52 Y de la estrella
+C 0xAF57 ¿128?
+L 0xAF63 se_ha_salido
+L 0xAF64 ponla_en_otro_sitio
+C 0xAF64 Dos numeros, en B y C
+C 0xAF67 una linea al azar
+C 0xAF68 entre 2
+C 0xAF6A para apuntar
+C 0xAF6E Y de la estrella
+C 0xAF73 Y de la estrella
+C 0xAF76 y una columna al azar
+C 0xAF77 entre 2
+C 0xAF7A entre 2
+C 0xAF7D para apuntar
+C 0xAF81 X de la estrella
+C 0xAF86 X de la estrella
+L 0xAF89 borrala_y_pintala
+C 0xAF89 donde esta pintada cada estrella
+C 0xAF8C la de esa estrella
+C 0xAF8D la de esa estrella
+C 0xAF8E donde esta pintada cada estrella
+C 0xAF96 A, en DE
+C 0xAF99 con FFh, si
+C 0xAF9F donde estaba
+L 0xAFA2 en_su_sitio_nuevo
+C 0xAFA3 X de la estrella
+C 0xAFAD Y de la estrella
+C 0xAFB6 con FFh, si
+C 0xAFBC donde va
+L 0xAFBF ya_esta_2
+L 0xAFC1 cabe_en_la_ventana
+C 0xAFC2 ¿8?
+C 0xAFD3 si
+L 0xAFD6 no_cabe_2
+C 0xAFD6 no
+L 0xAFD9 mueve_las_ocho_cercanas
+L 0xAFDC otra_cercana
+C 0xAFDC Se aleja del centro, tanto como corras, y gira contigo
+C 0xAFE2 Se aleja del centro, tanto como corras, y gira contigo
+L 0xAFE6 borra_un_punto
+C 0xAFED Avisando a la interrupcion de que no toque
+C 0xAFF4 apaga ese punto
+C 0xAFF5 lo que queda
+L 0xAFF9 pinta_un_punto
+C 0xB000 Avisando a la interrupcion de que no toque
+C 0xB003 enciende ese punto
+C 0xB004 lo que queda
+L 0xB008 de_palanca_a_ejes B, a lo alto; C, a lo ancho
+C 0xB008 A, 1: cursores o palanca 1. A, 2: palanca 2, o E, R, C y V
+L 0xB01C arriba
+L 0xB01F abajo
+L 0xB025 a_los_lados
+L 0xB02D mira_la_derecha
+L 0xB038 listo_4
+L 0xB039 lee_las_palancas
+C 0xB03B B, a lo alto; C, a lo ancho
+C 0xB03F lo que aceleras
+C 0xB044 B, a lo alto; C, a lo ancho
+C 0xB048 cambia de signo
+C 0xB04A la palanca, a lo alto
+C 0xB04E la palanca, a lo ancho
+L 0xB052 cambia_tu_velocidad
+C 0xB052 lo que aceleras
+C 0xB056 tu velocidad
+C 0xB05A ¿negativo?
+L 0xB063 sin_pasarse
+C 0xB063 la velocidad maxima de cada nave
+L 0xB06B apuntala
+C 0xB06B tu velocidad
+C 0xB06E la velocidad de cada nave
+L 0xB072 sube_o_baja_el_morro
+C 0xB072 la palanca, a lo alto
+C 0xB076 lo que subes o bajas el morro
+C 0xB07A Con las dificultades 1 y 2, se para mas pronto
+L 0xB07D gira
+C 0xB07D la palanca, a lo ancho
+C 0xB081 lo que giras
+C 0xB085 Con las dificultades 1 y 2, se para mas pronto
+L 0xB088 un_mando_con_inercia Con las dificultades 1 y 2, se para mas pronto
+C 0xB088 la dificultad, de 1 a 5
+L 0xB09B hacia_donde_va
+C 0xB09B ¿negativo?
+C 0xB0A2 ¿negativo?
+L 0xB0A8 iba_al_reves
+C 0xB0A8 ¿negativo?
+L 0xB0AC en_seco
+C 0xB0AC a cero
+L 0xB0B1 sigue
+C 0xB0B4 suelta la palanca?
+C 0xB0BC ¿negativo?
+C 0xB0C0 un poco menos
+L 0xB0C3 vuelve_al_centro
+L 0xB0C4 apuntalo_2
+L 0xB0C8 se_mueve
+C 0xB0D1 la velocidad maxima de cada nave
+C 0xB0D6 cambia de signo
+C 0xB0DA ¿negativo?
+L 0xB0E7 tope_por_arriba
+L 0xB0EE apuntalo_3
+L 0xB0F2 a_la_VRAM_sin_avisar Para la interrupcion
+L 0xB0F5 lee_la_VRAM Avisando a la interrupcion de que no toque
+C 0xB0F6 FFh: si
+C 0xB0F8 FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+C 0xB100 a cero
+C 0xB102 FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+L 0xB107 escribe_en_la_VRAM
+C 0xB109 FFh: si
+C 0xB10B FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+C 0xB112 a cero
+C 0xB114 FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+L 0xB119 rellena_la_VRAM
+C 0xB11B FFh: si
+C 0xB11D FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+C 0xB124 a cero
+C 0xB126 FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+L 0xB12B copia_a_la_VRAM
+C 0xB12D FFh: si
+C 0xB12F FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+C 0xB136 a cero
+C 0xB138 FFh, se esta escribiendo en la pantalla: que la interrupcion no toque
+L 0xB13D reparte_las_estrellas_lejanas
+C 0xB13D la linea de cada estrella del fondo
+C 0xB140 la columna de cada estrella del fondo
+C 0xB144 63 estrellas
+L 0xB147 otra_lejana
+C 0xB147 Dos numeros, en B y C
+C 0xB14B columna
+C 0xB14F linea
+L 0xB157 mueve_las_estrellas_lejanas Solo cuando giras
+C 0xB15A la columna de cada estrella del fondo
+C 0xB15E la linea de cada estrella del fondo
+L 0xB161 otra_lejana_2
+C 0xB162 con 1, si
+C 0xB16B donde estaba
+L 0xB171 en_su_sitio_nuevo_2
+C 0xB171 lo que giras
+C 0xB174 cambia de signo
+C 0xB17C lo que subes o bajas el morro
+C 0xB181 con 1, si
+C 0xB18A donde va
+L 0xB190 la_lejana_siguiente
+C 0xB191 la siguiente
+L 0xB198 cabe_en_la_ventana_2
+C 0xB19F la columna
+C 0xB1A0 la linea
+C 0xB1AB ocho puntos mas abajo
+C 0xB1AF y 64 a la derecha
+L 0xB1B4 no_cabe_3
+C 0xB1B4 no
+B 0xB1B7 ===== LA CABINA =====
+L 0xB1B7 pinta_una_bateria
+C 0xB1C4 por 2
+C 0xB1C9 la energia de los cuatro escudos
+C 0xB1CC la de esa bateria
+C 0xB1CD la energia
+C 0xB1D1 entre ocho: un trozo por casilla
+C 0xB1DD entre 32
+L 0xB1ED busca_el_trozo
+C 0xB1ED entre 2
+L 0xB1F6 las_casillas_llenas
+C 0xB1F6 cuantos puntos de ancho de mas
+C 0xB1FC cuantos puntos de ancho de mas
+L 0xB207 otra_llena
+C 0xB20A BC bytes, con A
+L 0xB219 la_casilla_a_medias
+C 0xB221 BC bytes, con A
+L 0xB22A las_vacias
+L 0xB231 otra_vacia
+C 0xB234 BC bytes, con A
+L 0xB24A color_de_un_piloto
+C 0xB24F el que toca
+C 0xB257 32 bytes
+C 0xB25A BC bytes, con A
+L 0xB25E pinta_la_velocidad Diez rayas
+C 0xB25E lo que aceleras
+C 0xB261 ¿cambia?
+C 0xB263 tu velocidad
+L 0xB26C otra_raya
+C 0xB26D llega a esta raya?
+L 0xB275 encendida
+L 0xB277 pintala
+C 0xB27A BC bytes, con A
+C 0xB285 ¿11?
+L 0xB28A color_de_una_bomba
+C 0xB293 dos caracteres
+C 0xB298 BC bytes, con A
+C 0xB29C dos caracteres
+C 0xB2A1 BC bytes, con A
+L 0xB2A6 color_de_un_torpedo
+C 0xB2AB ocho lineas mas abajo cada uno
+C 0xB2AC ocho lineas: un caracter
+C 0xB2AF BC bytes, con A
+L 0xB333 cuenta_un_segundo
+C 0xB333 FFh, en pausa
+C 0xB336 ¿en pausa?
+C 0xB338 cuadros para otro segundo
+C 0xB33C cuadros para otro segundo
+C 0xB340 sesenta cuadros
+C 0xB342 cuadros para otro segundo
+C 0xB347 el reloj: seis cifras
+L 0xB34A otra_pareja_de_cifras
+C 0xB34A el reloj: seis cifras
+C 0xB350 el reloj: seis cifras
+L 0xB352 pasa_de_nueve
+C 0xB358 sesenta segundos, o sesenta minutos
+L 0xB35E pasa_de_cincuenta_y_nueve
+C 0xB360 cero
+C 0xB362 quedan parejas: horas
+L 0xB366 escribe_el_reloj Y cuenta, para la puntuacion
+C 0xB36B lo guarda en los de repuesto
+C 0xB36E el reloj: seis cifras
+C 0xB375 IY, cuales; C, cuantas
+C 0xB378 el tiempo de la mision, en vueltas del juego
+C 0xB37D el tiempo de la mision, en vueltas del juego
+C 0xB381 y lo recupera
+L 0xB388 mira_si_vuelve_a_la_base HOME
+C 0xB388 el teclado, fila 8
+C 0xB38E gancho vacio: en C001h solo hay un RET
+C 0xB391 averia del salto
+C 0xB394 ¿averiado?
+C 0xB395 con el salto averiado, no
+L 0xB396 a_la_base
+C 0xB396 a cero
+C 0xB398 lo que subes o bajas el morro
+C 0xB39B lo que giras
+C 0xB39E enemigos y disparos fuera
+C 0xB3AD a cero
+C 0xB3AF que tecla de funcion ha pulsado, de 1 a 5
+C 0xB3B2 las veces que has repostado
+C 0xB3B5 una visita mas: resta
+C 0xB3B6 las veces que has repostado
+L 0xB3BA entra_en_el_hangar
+L 0xB3BD otra_marcha_menos_2
+C 0xB3BE tu velocidad
+C 0xB3C3 cada dos marchas, un trozo de nave
+C 0xB3C7 entre 2
+C 0xB3D4 Y si se sale de la ventana, recorta el dibujo
+L 0xB3DA a_la_siguiente
+C 0xB3E1 a cero
+C 0xB3E3 tu velocidad
+C 0xB3E6 Diez rayas
+C 0xB3F4 Y si se sale de la ventana, recorta el dibujo
+C 0xB402 Y si se sale de la ventana, recorta el dibujo
+L 0xB409 deja_pasar_estrellas
+C 0xB40B lo que aceleras
+C 0xB40E Diez rayas
+C 0xB411 el motor
+C 0xB413 A, de 0 a 13
+C 0xB416 dieciseis veces
+L 0xB419 otro_rato
+C 0xB41A las que pasan
+L 0xB425 reparan_la_nave
+C 0xB42B la energia de los cuatro escudos
+C 0xB42E ruido de carga
+C 0xB430 A, de 0 a 13
+L 0xB433 carga_otra_bateria
+C 0xB435 con el reloj en marcha
+C 0xB445 silencio, y el motor
+C 0xB447 A, de 0 a 13
+C 0xB44D averia de cada escudo: lo que falta para arreglarlo
+L 0xB450 arregla_otro_aparato
+C 0xB450 arreglando
+C 0xB452 A, de 0 a 13
+C 0xB460 Velocidad maxima, diez
+C 0xB469 silencio, y el motor
+C 0xB46B A, de 0 a 13
+C 0xB46E con el reloj en marcha
+C 0xB471 Dos numeros, en B y C
+C 0xB475 unos torpedos
+L 0xB47E hasta_cinco
+C 0xB487 las bombas que quedan
+C 0xB48A las bombas que quedan
+L 0xB491 hasta_tres_bombas
+C 0xB491 las bombas que quedan
+L 0xB492 y_los_torpedos
+C 0xB492 los torpedos que quedan; FFh, ninguno
+L 0xB49A compara
+C 0xB49E los torpedos que quedan; FFh, ninguno
+L 0xB4A1 enciende_los_pilotos
+C 0xB4A1 FFh: si
+C 0xB4A3 el color de los torpedos y de las bombas
+C 0xB4A6 el color de los torpedos y de las bombas
+L 0xB4B7 motor_como_nuevo Velocidad maxima, diez
+C 0xB4B9 la velocidad maxima de cada nave
+L 0xB4BD llena_una_bateria
+C 0xB4BF lo que tiene
+L 0xB4C0 un_poco_mas
+C 0xB4C0 llena
+C 0xB4C9 lo que le queda
+C 0xB4CC con el reloj en marcha
+L 0xB4D5 espera_un_momento
+L 0xB4D9 con_el_reloj
+C 0xB4DA Y cuenta, para la puntuacion
+C 0xB4DD ¿es cero?
+L 0xB4E4 espera_un_poco
+L 0xB4EA espera_otro_poco
+L 0xB4F0 sale_la_nave_de_la_base
+L 0xB4F3 otros_dos_puntos
+C 0xB4FC Y si se sale de la ventana, recorta el dibujo
+C 0xB50D Y si se sale de la ventana, recorta el dibujo
+C 0xB510 con el reloj en marcha
+C 0xB515 dos puntos mas a la derecha
+C 0xB51A ha salido de la ventana?
+C 0xB520 el de HL
+C 0xB526 el de HL
+L 0xB542 repara_uno
+C 0xB543 ¿7?
+L 0xB556 las_bombas
+L 0xB55D un_piloto
+C 0xB560 A, el color
+L 0xB564 cuanto_le_falta
+C 0xB565 averia de cada escudo: lo que falta para arreglarlo
+C 0xB568 la de ese aparato
+C 0xB569 averia de cada escudo: lo que falta para arreglarlo
+L 0xB56B otro_poco
+L 0xB572 con_su_rato
+C 0xB573 con el reloj en marcha
+C 0xB57D un poco menos
+L 0xB580 ya_funciona
+C 0xB582 ¿8?
+C 0xB589 el color de cada piloto
+C 0xB58C FFh: si
+L 0xB58E otro_color_por_poner
+C 0xB58E el color de cada piloto
+C 0xB59B la energia de los cuatro escudos
+C 0xB59F averia de cada escudo: lo que falta para arreglarlo
+L 0xB5A6 otro_piloto_2
+C 0xB5A6 segun averia y energia
+C 0xB5B0 para no pintar de mas
+L 0xB5BA torpedos_de_ese_color
+C 0xB5BD su ultimo byte: como va
+L 0xB5C0 otro_torpedo
+C 0xB5C2 cual
+C 0xB5C4 los seis
+C 0xB5C9 quedan?
+L 0xB5D2 bombas_de_ese_color
+L 0xB5D6 otra_bomba
+C 0xB5D9 D, cual
+B 0xB5E3 ===== EL ORDENADOR DE TIRO =====
+L 0xB5E3 ordenador_de_tiro
+C 0xB5E3 la escala de los radares, de 0 a 9
+C 0xB5E6 la escala del radar
+C 0xB5EB por 8
+C 0xB5EE las letras de la BIOS
+C 0xB5F3 ocho lineas: un caracter
+C 0xB5F9 a la pantalla
+C 0xB5FC averia del ordenador de tiro
+C 0xB5FF ¿averiado?
+C 0xB600 averiado
+C 0xB601 cuantos enemigos quedan en este combate
+C 0xB608 que blanco se sigue: 1, 2 o el mas cercano
+C 0xB612 Encendida, aquella hacia donde tienes que girar
+L 0xB614 el_mas_cercano
+C 0xB617 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xB61C ¿sigue vivo?
+C 0xB61F la distancia a cada nave
+L 0xB623 mira_el_segundo_2
+C 0xB623 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xB626 ¿sigue vivo?
+C 0xB629 la distancia a cada nave
+C 0xB62C cual esta mas cerca
+C 0xB632 Encendida, aquella hacia donde tienes que girar
+L 0xB634 mira_si_hay_alguno
+C 0xB63A las nueve
+C 0xB63D los que haya escritos
+L 0xB641 es_el_primero
+L 0xB644 las_nueve_casillas Encendida, aquella hacia donde tienes que girar
+C 0xB64E a la pantalla
+C 0xB65A a la pantalla
+C 0xB666 a la pantalla
+C 0xB66A por donde se ve cada cosa, a lo ancho
+C 0xB66D la de esa nave o ese disparo
+C 0xB66E por donde se ve cada cosa, a lo ancho
+L 0xB679 esta_a_la_izquierda
+L 0xB681 esta_a_la_derecha
+L 0xB683 y_a_lo_alto
+C 0xB683 por donde se ve cada cosa, a lo alto
+C 0xB686 la de esa nave o ese disparo
+C 0xB687 por donde se ve cada cosa, a lo alto
+L 0xB692 esta_arriba
+L 0xB69A esta_abajo
+L 0xB69C enciende_la_casilla
+C 0xB69E para apuntar
+C 0xB6A6 BC bytes, con A
+C 0xB6A9 Solo si lo tienes delante
+L 0xB6AC borra_las_casillas
+C 0xB6B4 BC bytes, con A
+C 0xB6BF BC bytes, con A
+C 0xB6CA BC bytes, con A
+L 0xB6CF borra_los_datos
+C 0xB6CF si el ordenador esta escrito
+C 0xB6D2 ¿hay algo escrito?
+C 0xB6D4 en blanco
+C 0xB6D6 si el ordenador esta escrito
+C 0xB6DC ocho lineas: un caracter
+C 0xB6DF BC bytes, con A
+C 0xB6E8 BC bytes, con A
+C 0xB6EE 32 bytes
+C 0xB6F1 BC bytes, con A
+C 0xB6FA BC bytes, con A
+C 0xB703 BC bytes, con A
+C 0xB709 ocho lineas: un caracter
+C 0xB70C BC bytes, con A
+C 0xB712 ocho lineas: un caracter
+C 0xB715 BC bytes, con A
+C 0xB71B ocho lineas: un caracter
+C 0xB71E BC bytes, con A
+C 0xB724 ocho lineas: un caracter
+C 0xB727 BC bytes, con A
+L 0xB72A borra_el_numero
+C 0xB72D ocho lineas: un caracter
+C 0xB732 BC bytes, con A
+L 0xB736 datos_del_blanco Solo si lo tienes delante
+C 0xB738 para apuntar
+C 0xB73B la casilla del medio?
+C 0xB742 los que haya escritos
+L 0xB748 datos_del_blanco_p1
+C 0xB748 empieza en 1
+C 0xB74A si el ordenador esta escrito
+C 0xB750 las letras de la BIOS
+C 0xB757 ocho lineas: un caracter
+C 0xB75A a la pantalla
+C 0xB760 las letras de la BIOS
+C 0xB767 ocho lineas: un caracter
+C 0xB76A a la pantalla
+C 0xB770 las letras de la BIOS
+C 0xB777 ocho lineas: un caracter
+C 0xB77A a la pantalla
+C 0xB77D las letras de la BIOS
+C 0xB787 ocho lineas: un caracter
+C 0xB78A a la pantalla
+C 0xB78D las letras de la BIOS
+C 0xB797 ocho lineas: un caracter
+C 0xB79A a la pantalla
+C 0xB79D "V", su velocidad
+C 0xB79F para montar letreros
+C 0xB7A2 la velocidad de cada nave
+C 0xB7A6 la de esa nave
+C 0xB7A7 la velocidad de cada nave
+C 0xB7AC en letras
+C 0xB7AF para montar letreros
+C 0xB7B8 IY, cuales; C, cuantas
+C 0xB7BB la velocidad maxima de cada nave
+C 0xB7BF la de esa nave
+C 0xB7C0 la velocidad maxima de cada nave
+C 0xB7C5 en letras
+C 0xB7C8 para montar letreros
+C 0xB7D1 IY, cuales; C, cuantas
+C 0xB7D4 que escudo del enemigo te da la cara
+C 0xB7D8 la de esa nave
+C 0xB7D9 que escudo del enemigo te da la cara
+C 0xB7DB que escudo del enemigo te da la cara
+C 0xB7E1 para montar letreros
+C 0xB7E4 "S", que escudo te ensena
+C 0xB7E6 para montar letreros
+C 0xB7EB para montar letreros
+C 0xB7F2 IY, cuales; C, cuantas
+C 0xB7FC que escudo del enemigo te da la cara
+C 0xB801 los escudos de los dos enemigos, cuatro cada uno
+C 0xB804 la de ese enemigo
+C 0xB805 los escudos de los dos enemigos, cuatro cada uno
+C 0xB809 en letras
+C 0xB80C "P", la fuerza de ese escudo
+C 0xB80E para montar letreros
+C 0xB813 para montar letreros
+C 0xB81A IY, cuales; C, cuantas
+C 0xB81D "D", la distancia
+C 0xB81F para montar letreros
+C 0xB822 la distancia a cada nave
+C 0xB829 la distancia a cada nave
+C 0xB82E en letras
+C 0xB834 para montar letreros
+C 0xB83A IY, cuales; C, cuantas
+C 0xB83F que escudo del enemigo te da la cara
+C 0xB842 que les has estropeado a los enemigos
+L 0xB858 con_el_canon_roto
+L 0xB85B pon_ese_dibujo
+C 0xB85B las letras de la BIOS
+C 0xB85F ocho lineas: un caracter
+C 0xB865 a la pantalla
+L 0xB868 que_blanco_es
+L 0xB871 el_segundo
+L 0xB874 pon_su_numero
+C 0xB874 las letras de la BIOS
+C 0xB87B ocho lineas: un caracter
+C 0xB87E a la pantalla
+L 0xB882 escribe_letras IY, cuales; C, cuantas
+C 0xB884 la letra
+C 0xB88C por 8
+C 0xB88F las letras de la BIOS
+C 0xB896 ocho lineas: un caracter
+C 0xB899 a la pantalla
+C 0xB8A4 IY, cuales; C, cuantas
+L 0xB8A7 cinco_cifras
+C 0xB8AC el cociente, en AC
+C 0xB8B0 en cifras
+C 0xB8B2 para montar letreros
+C 0xB8BA el cociente, en AC
+C 0xB8C0 para montar letreros
+C 0xB8C5 HL entre D, en IX
+C 0xB8CE para montar letreros
+L 0xB8D4 dos_cifras
+C 0xB8D6 HL entre D, en IX
+C 0xB8DF para montar letreros
+C 0xB8E5 para montar letreros
+B 0xB8E9 ===== TE DAN =====
+L 0xB8E9 te_han_dado
+C 0xB8E9 gancho vacio: en C005h solo hay un RET
+C 0xB8EE su columna en la pantalla; FFh, no se ve
+C 0xB8F1 la de esa nave o ese disparo
+C 0xB8F2 su columna en la pantalla; FFh, no se ve
+C 0xB8F7 Dos numeros, en B y C
+C 0xB8FA ocho veces la dificultad
+L 0xB901 dano
+C 0xB902 te han dado
+C 0xB904 A, de 0 a 13
+C 0xB907 fogonazo
+C 0xB909 E: el fogonazo
+C 0xB90E lo que queda del fogonazo
+C 0xB917 Delante, detras o a un lado
+C 0xB91B por que lado llega cada disparo
+C 0xB91E la de ese disparo
+C 0xB91F por que lado llega cada disparo
+C 0xB921 averia de cada escudo: lo que falta para arreglarlo
+C 0xB924 la de ese aparato
+C 0xB925 que aparato te han dado
+C 0xB929 averia de cada escudo: lo que falta para arreglarlo
+C 0xB92A estaba averiado
+C 0xB92C por ese lado no quedaba nada: se acabo
+C 0xB934 si acaban de dar en cada escudo
+C 0xB937 la de ese escudo
+C 0xB938 FFh: si
+C 0xB93A si acaban de dar en cada escudo
+C 0xB93B la energia de los cuatro escudos
+C 0xB93E la de esa bateria
+C 0xB93F la de esa bateria
+C 0xB941 la energia de los cuatro escudos
+C 0xB946 Dos numeros, en B y C
+C 0xB94D el golpe: al azar
+C 0xB951 64 fijos
+C 0xB954 sin acarreo, para restar
+C 0xB955 y mas, cuanto mas dificil
+C 0xB957 ocho veces la dificultad
+C 0xB95D sin acarreo, para restar
+C 0xB966 por debajo de cero
+L 0xB96F lo_que_queda
+C 0xB977 que aparato te han dado
+C 0xB97B lo que le queda
+C 0xB97E como queda el escudo
+C 0xB980 A, de 0 a 13
+C 0xB985 cuatro veces la dificultad
+C 0xB988 cuatro veces la dificultad
+C 0xB989 aguanta
+C 0xB98A tu velocidad
+C 0xB98D por 2
+C 0xB992 cambia de signo
+C 0xB994 para apuntar
+C 0xB999 Dos numeros, en B y C
+C 0xB99F Tanto tiempo como salga, de 1 a 8
+C 0xB9A8 Tanto tiempo como salga, de 1 a 8
+L 0xB9AA el_motor
+C 0xB9AA el motor corre menos
+C 0xB9AE Dos numeros, en B y C
+C 0xB9B6 la velocidad maxima de cada nave
+C 0xB9BC a cero
+L 0xB9BE frena_del_golpe
+C 0xB9BE la velocidad maxima de cada nave
+C 0xB9C1 tu velocidad
+C 0xB9C4 tu velocidad
+C 0xB9C7 a cero
+C 0xB9C9 tu velocidad
+C 0xB9CC la velocidad de cada nave
+C 0xB9D1 lo que aceleras
+C 0xB9D4 el motor
+C 0xB9D6 A, de 0 a 13
+L 0xB9D9 averia_del_motor
+C 0xB9D9 su ultimo byte: como va
+L 0xB9DE el_salto
+C 0xB9E5 Tanto tiempo como salga, de 1 a 8
+L 0xB9E7 los_torpedos
+C 0xB9EE Tanto tiempo como salga, de 1 a 8
+L 0xB9F0 las_bombas_2
+C 0xB9F7 Tanto tiempo como salga, de 1 a 8
+L 0xB9F9 el_radar
+L 0xB9FD averia_del_radar
+C 0xBA00 Tanto tiempo como salga, de 1 a 8
+L 0xBA02 el_ordenador
+C 0xBA02 los que haya escritos
+C 0xBA05 las nueve
+L 0xBA0B averia Tanto tiempo como salga, de 1 a 8
+C 0xBA0B averia de cada escudo: lo que falta para arreglarlo
+C 0xBA0E la de ese aparato
+C 0xBA0F averia de cada escudo: lo que falta para arreglarlo
+C 0xBA10 Dos numeros, en B y C
+C 0xBA15 ¿justo en una casilla?
+C 0xBA18 mas lo que ya tuviera
+L 0xBA1F apuntala_2
+C 0xBA20 las averias que has tenido
+C 0xBA23 para la puntuacion
+C 0xBA24 las averias que has tenido
+L 0xBA28 se_queda_sin_nada
+C 0xBA2B que aparato te han dado
+C 0xBA2F Tanto tiempo como salga, de 1 a 8
+C 0xBA32 la energia de los cuatro escudos
+C 0xBA35 la de esa bateria
+C 0xBA36 la de esa bateria
+C 0xBA37 a cero
+C 0xBA39 la energia de los cuatro escudos
+L 0xBA40 dano_del_rayo Cuanto mas cerca, mas
+C 0xBA40 la distancia a cada nave
+C 0xBA43 la de esa nave
+C 0xBA44 la de esa nave
+C 0xBA45 la distancia a cada nave
+C 0xBA46 entre 2
+C 0xBA48 cambia de signo
+C 0xBA4C entre 2
+B 0xBA50 ===== LES DAS =====
+L 0xBA50 le_has_dado
+C 0xBA50 gancho vacio: en C009h solo hay un RET
+C 0xBA54 la distancia a cada nave
+C 0xBA57 la de esa nave
+C 0xBA58 la de esa nave
+C 0xBA59 Dos numeros, en B y C
+C 0xBA5D de lejos, a veces no hace nada
+C 0xBA61 cuanto se ha pasado de lejos
+C 0xBA65 ¿justo en una casilla?
+L 0xBA6C le_hace_algo
+C 0xBA6F A, de 0 a 13
+C 0xBA72 que escudo del enemigo te da la cara
+C 0xBA77 que escudo del enemigo te da la cara
+C 0xBA7E los escudos de los dos enemigos, cuatro cada uno
+C 0xBA82 la de ese enemigo
+C 0xBA83 los escudos de los dos enemigos, cuatro cada uno
+C 0xBA86 por ese lado no le quedaba escudo: destruido
+C 0xBA8D lo que le quitas
+C 0xBA90 ocho veces la dificultad
+C 0xBA95 cambia de signo
+C 0xBA9B Dos numeros, en B y C
+L 0xBAA7 sin_escudo
+C 0xBAA7 a cero
+L 0xBAAC le_estropeas_algo
+C 0xBAB2 que escudo del enemigo te da la cara
+C 0xBAB7 que les has estropeado a los enemigos
+C 0xBABB FFh: si
+L 0xBAC0 corre_menos
+C 0xBAC5 la velocidad de cada nave
+C 0xBAC8 la de esa nave
+C 0xBAC9 a cero
+C 0xBACB la velocidad de cada nave
+C 0xBACD la velocidad maxima de cada nave
+C 0xBAD0 la de esa nave
+C 0xBAD1 la velocidad maxima de cada nave
+L 0xBAD8 parado
+C 0xBAD8 a cero
+C 0xBADB Dos numeros, en B y C
+C 0xBAE2 lo que gira cada uno
+C 0xBAE5 la de esa nave
+C 0xBAE6 a cero
+C 0xBAE8 lo que gira cada uno
+L 0xBAEA no_lo_llama_nadie_4
+C 0xBAEA lo que queda del destello de cada impacto
+L 0xBAF8 destruido
+C 0xBAF8 gancho vacio: en C00Dh solo hay un RET
+C 0xBAFB destruido, o el salto
+C 0xBAFD A, de 0 a 13
+C 0xBB01 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xBB04 la de esa nave
+C 0xBB05 a cero
+C 0xBB07 si sigue vivo: 0, tu; 1 y 2, los enemigos
+C 0xBB0A lo que queda del fogonazo
+C 0xBB0D fogonazo blanco
+C 0xBB0F E: el fogonazo
+C 0xBB12 FFh: si
+C 0xBB14 FFh, borrar
+C 0xBB18 De arriba, y de lado
+C 0xBB1B cuantos enemigos quedan en este combate
+C 0xBB1F cuantos enemigos quedan en este combate
+C 0xBB23 los combates ganados
+C 0xBB26 los combates ganados
+C 0xBB27 los combates que quedan
+C 0xBB2A los combates que quedan
+C 0xBB2B no quedan: mision cumplida
+C 0xBB2E con cuantos enemigos empezo este combate
+C 0xBB31 las naves enemigas que quedan
+C 0xBB34 con cuantos enemigos empezo este combate
+C 0xBB35 las naves enemigas que quedan
+L 0xBB39 arreglan_las_averias
+C 0xBB39 vueltas para otro arreglo
+C 0xBB3C ¿toca ya?
+C 0xBB3F una vuelta menos
+C 0xBB40 vueltas para otro arreglo
+L 0xBB44 un_arreglo
+C 0xBB44 gancho vacio: en C019h solo hay un RET
+C 0xBB47 tres veces la dificultad
+C 0xBB4A vueltas para otro arreglo
+C 0xBB4D once aparatos
+C 0xBB4F averia de cada escudo: lo que falta para arreglarlo
+L 0xBB52 otro_aparato_2
+C 0xBB52 averia de cada escudo: lo que falta para arreglarlo
+C 0xBB56 un poco menos
+C 0xBB57 averia de cada escudo: lo que falta para arreglarlo
+L 0xBB58 el_aparato_siguiente
+C 0xBB5C averia del salto
+C 0xBB5F ¿averiado?
+C 0xBB63 la velocidad maxima de cada nave
+B 0xBB67 ===== EL FINAL =====
+L 0xBB67 has_perdido
+C 0xBB67 gancho vacio: en C011h solo hay un RET
+C 0xBB6A te han dado
+C 0xBB6C A, de 0 a 13
+C 0xBB6F negra otra vez
+C 0xBB75 todo rojo
+C 0xBB7D BC bytes, con A
+C 0xBB8B cuantos puntos de ancho de mas
+C 0xBB8F X del que mira; en el titulo, el grosor de la letra
+C 0xBB99 "STARSHIP"
+C 0xBB9B C letras, desde IY
+C 0xBBA2 "RANGER"
+C 0xBBAA C letras, desde IY
+C 0xBBB1 "DESTROYED"
+C 0xBBB9 C letras, desde IY
+C 0xBBC0 "IN ACTION"
+C 0xBBC8 C letras, desde IY
+C 0xBBCB en HL
+L 0xBBD6 mision_cumplida
+C 0xBBD6 gancho vacio: en C015h solo hay un RET
+C 0xBBDC negra otra vez
+C 0xBBDF magenta
+C 0xBBEB "CONGRATULATIONS"
+C 0xBBF0 cuantos puntos de ancho de mas
+C 0xBBF4 X del que mira; en el titulo, el grosor de la letra
+C 0xBBFA C letras, desde IY
+C 0xBC07 "MISSION COMPLETED"
+C 0xBC09 C letras, desde IY
+C 0xBC0C en HL
+C 0xBC0F diez mil de regalo
+L 0xBC16 cuenta_los_puntos
+C 0xBC16 ocho veces la dificultad
+C 0xBC19 por 2
+C 0xBC1B las veces que has repostado
+L 0xBC22 sin_pasarse_2
+C 0xBC23 cambia de signo
+C 0xBC26 50 por cada visita a la base, a partir de cierto numero
+C 0xBC29 DE por B, en HL
+C 0xBC2C se empieza con 28.672
+C 0xBC30 sin acarreo, para restar
+C 0xBC31 50 por cada vez que pasaste de las previstas
+C 0xBC33 los torpedos gastados
+C 0xBC37 sin acarreo, para restar
+C 0xBC38 uno por cada torpedo
+C 0xBC3B las bombas gastadas
+C 0xBC3F 25 por cada bomba
+C 0xBC41 DE por B, en HL
+C 0xBC46 sin acarreo, para restar
+C 0xBC4A 2.000 por dificultad
+C 0xBC4D la dificultad, de 1 a 5
+C 0xBC51 DE por B, en HL
+C 0xBC57 las averias que has tenido
+C 0xBC5B 12 por cada averia
+C 0xBC5D DE por B, en HL
+C 0xBC62 sin acarreo, para restar
+C 0xBC65 el tiempo de la mision, en vueltas del juego
+C 0xBC6E 10.000 como mucho
+L 0xBC71 y_el_tiempo
+C 0xBC71 sin acarreo, para restar
+L 0xBC75 cien_por_combate
+C 0xBC77 los combates ganados
+C 0xBC7E DE por B, en HL
+L 0xBC84 escribe_los_puntos
+C 0xBC86 en letras
+C 0xBC89 para montar letreros
+C 0xBC95 C letras, desde IY
+C 0xBC9F "RATING:"
+C 0xBCA4 C letras, desde IY
+C 0xBCA8 el record
+L 0xBCB6 es_un_record
+C 0xBCB6 el record
+L 0xBCBA y_el_record
+C 0xBCBA en letras
+C 0xBCBD para montar letreros
+C 0xBCC9 C letras, desde IY
+C 0xBCD3 "HIGH RATING:"
+C 0xBCD8 C letras, desde IY
+C 0xBCDB silencio
+C 0xBCDD A, de 0 a 13
+L 0xBCE0 hasta_que_pulsen_DEL
+C 0xBCE0 gancho vacio: en C01Dh solo hay un RET
+L 0xBD29 borra_la_ventana
+L 0xBD2C quita_los_sprites
+L 0xBD2F otro_sprite_fuera
+C 0xBD30 el de HL
+C 0xBD37 el de HL
+L 0xBD3B color_de_toda_la_ventana
+C 0xBD42 C columnas de ancho, D filas
+C 0xBD4E C columnas de ancho, D filas
+L 0xBD52 monta_las_tablas_de_senos Con un cuarto de vuelta, las otras tres
+C 0xBD56 la tabla de senos
+C 0xBD59 C, con signo; D, al reves
+C 0xBD5E C, con signo; D, al reves
+C 0xBD65 C, con signo; D, al reves
+C 0xBD6A C, con signo; D, al reves
+C 0xBD6D la tabla de cosenos
+C 0xBD74 C, con signo; D, al reves
+C 0xBD7B C, con signo; D, al reves
+C 0xBD80 C, con signo; D, al reves
+C 0xBD87 C, con signo; D, al reves
+L 0xBD8B un_cuarto_de_vuelta C, con signo; D, al reves
+C 0xBD8D en que sentido
+L 0xBD97 al_derecho
+L 0xBD9B otro_grado_2
+C 0xBD9B un grado de la tabla
+C 0xBDA4 cambia de signo
+L 0xBDA6 apuntalo_4
+C 0xBDA6 a la tabla
+C 0xBDA7 hacia delante o hacia atras
+L 0xBDAF adelante
+L 0xBDB1 el_grado_siguiente
+L 0xBDB6 salto_sin_usar
+B 0xBDB9 ===== EL SONIDO =====
+L 0xBDB9 prepara_el_sonido
+C 0xBDB9 gancho vacio: en C049h solo hay un RET
+C 0xBDBF cinco registros
+L 0xBDC1 otro_registro
+C 0xBDC5 A, el registro; E, el valor
+C 0xBDCB la voz A: que suena, cuenta, cada cuanto y su rutina
+C 0xBDCE la voz A: que suena, cuenta, cada cuanto y su rutina
+C 0xBDD5 la voz A: que suena, cuenta, cada cuanto y su rutina
+C 0xBDD6 17 bytes
+L 0xBDDE toca_un_ruido A, de 0 a 13
+C 0xBDDE gancho vacio: en C04Dh solo hay un RET
+C 0xBDEB por 4
+C 0xBDF4 el que toca
+C 0xBDF9 la voz A: que suena, cuenta, cada cuanto y su rutina
+C 0xBDFE la voz B
+C 0xBE03 la voz C
+L 0xBE06 apuntalo_en_su_voz
+C 0xBE06 los caracteres, de uno en uno
+C 0xBE0C los caracteres, de uno en uno
+L 0xBE12 no_hay_tal
+C 0xBE12 no hay tal ruido
+L 0xBE5E sonido_de_cada_cuadro
+C 0xBE5E gancho vacio: en C051h solo hay un RET
+C 0xBE66 la voz A: que suena, cuenta, cada cuanto y su rutina
+C 0xBE6C la voz B
+C 0xBE72 la voz C
+C 0xBE7C A, el registro; E, el valor
+L 0xBE84 una_voz
+C 0xBE84 que suena
+C 0xBE8A todavia no le toca
+C 0xBE8E cada cuanto
+L 0xBE98 sigue_sonando
+C 0xBE9C su rutina
+L 0xBEA2 silencio
+C 0xBEA2 tres voces
+L 0xBEA6 otra_voz_callada
+C 0xBEA9 A, el registro; E, el valor
+C 0xBEAF la voz A: que suena, cuenta, cada cuanto y su rutina
+C 0xBEB2 la voz B
+C 0xBEB5 la voz C
+L 0xBEB9 aviso_1
+L 0xBEBE aviso_2
+L 0xBEC3 aviso_3
+L 0xBEC8 aviso_4
+L 0xBECB toca_un_aviso
+L 0xBED0 otro_registro_2
+C 0xBED5 A, el registro; E, el valor
+L 0xBEE7 silencio_y_motor
+L 0xBEEA ruido_del_motor Mas grave, cuanto mas despacio
+C 0xBEEA tu velocidad
+C 0xBEF0 A, el registro; E, el valor
+L 0xBEF8 explosion_sin_usar El ruido 8: no lo pide nadie
+C 0xBF05 cambia de signo
+C 0xBF0C A, el registro; E, el valor
+C 0xBF0F por que byte va el ruido de la explosion
+C 0xBF14 por que byte va el ruido de la explosion
+L 0xBF1C empieza_la_explosion
+C 0xBF1F por que byte va el ruido de la explosion
+L 0xBF25 escribe_registros
+L 0xBF27 otro_registro_3
+C 0xBF2B A, el registro; E, el valor
+L 0xBF34 golpe_en_el_escudo
+L 0xBF3E con_ese_volumen
+C 0xBF40 A, el registro; E, el valor
+L 0xBF4D rayo
+L 0xBF53 con_ese_tono
+C 0xBF5B A, el registro; E, el valor
+C 0xBF5F entre 2
+L 0xBF66 torpedo
+L 0xBF68 se_acabo
+C 0xBF69 A, de 0 a 13
+L 0xBF6C baja
+L 0xBF74 con_ese_volumen_2
+C 0xBF76 A, el registro; E, el valor
+C 0xBF79 entre 2
+L 0xBF7D menos_E
+L 0xBF7E a_ese_tono
+C 0xBF7F tono de la voz C, parte fina
+L 0xBF81 al_chip_de_sonido
+L 0xBF86 sube
+C 0xBF8E cada vez mas fuerte
+L 0xBF92 cargando
+C 0xBF96 la voz C
+L 0xBF99 otro_tono
+C 0xBFA2 A, el registro; E, el valor
+L 0xBFB3 arreglando
+C 0xBFB7 la voz C
+L 0xBFBA bajando
+C 0xBFC8 A, el registro; E, el valor
+L 0xBFCE ponlo_4
